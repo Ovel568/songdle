@@ -84,7 +84,7 @@ h1{font:400 clamp(30px,4.4vw,48px)/1.05 "Archivo Black",sans-serif;margin:0;text
 .log li.part{background:var(--yel);color:var(--vin)}
 .log li em{font-style:normal;font-weight:700;margin-inline-start:auto;white-space:nowrap;padding-inline-start:8px}
 .sugg div small b{font-weight:600;color:var(--ink)}
-.msg{min-height:1.5em;font-weight:600}
+#msg{min-height:1.5em;font-weight:600}
 .res{display:none;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:center;background:rgba(0,0,0,.22);border-radius:16px;padding:14px}
 .res.on{display:grid}
 .res img[hidden]+div{grid-column:1/-1}
@@ -157,13 +157,13 @@ h1{font:400 clamp(30px,4.4vw,48px)/1.05 "Archivo Black",sans-serif;margin:0;text
 .chat header small{font-size:13px;opacity:.9}
 #chatClose{width:40px;height:40px;border-radius:50%;border:0;background:rgba(0,0,0,.2);color:#fff;font-size:17px;cursor:pointer}
 .chatlog{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:12px;display:flex;flex-direction:column;gap:8px}
-.msg{margin:0;max-width:84%;align-self:flex-start;background:var(--bg);border-radius:16px 16px 16px 5px;padding:7px 12px;line-height:1.35;overflow-wrap:anywhere;font-size:15px}
-.msg b{display:block;font-size:12px;color:var(--red)}
-.msg.me{align-self:flex-end;background:var(--yel);color:var(--vin);border-radius:16px 16px 5px 16px}
-.msg.emo{background:none;font-size:36px;line-height:1.1;padding:0 4px}
-.msg.emo small{display:block;font-size:11px;color:var(--soft)}
-.msg.sys{align-self:center;background:none;color:var(--soft);font-size:13px;text-align:center;padding:2px 8px}
-.msg.hid{font-style:italic;color:var(--soft);font-size:14px}
+.chatlog .msg{margin:0;max-width:84%;align-self:flex-start;background:var(--bg);border-radius:16px 16px 16px 5px;padding:7px 12px;line-height:1.35;overflow-wrap:anywhere;font-size:15px}
+.chatlog .msg b{display:block;font-size:12px;color:var(--red)}
+.chatlog .msg.me{align-self:flex-end;background:var(--yel);color:var(--vin);border-radius:16px 16px 5px 16px}
+.chatlog .msg.emo{background:none;font-size:36px;line-height:1.1;padding:0 4px}
+.chatlog .msg.emo small{display:block;font-size:11px;color:var(--soft)}
+.chatlog .msg.sys{align-self:center;background:none;color:var(--soft);font-size:13px;text-align:center;padding:2px 8px}
+.chatlog .msg.hid{font-style:italic;color:var(--soft);font-size:14px}
 .chatreact{display:flex;gap:6px;padding:8px 10px;border-top:1px solid var(--line);overflow-x:auto;scrollbar-width:none}
 .chatreact button{flex:none;width:44px;height:42px;border-radius:12px;border:0;background:var(--bg);font-size:22px;cursor:pointer}
 .chatreact button:active{transform:scale(.9)}
@@ -240,17 +240,63 @@ button,a,input[type=range],summary{touch-action:manipulation;-webkit-tap-highlig
   .opts{padding-top:16px}
   .mbox{padding:18px;max-height:88vh}
 }
-@media(prefers-reduced-motion:reduce){.rec.spin{animation:none}}
+@media(prefers-reduced-motion:reduce){.rec.spin{animation:none}.kofi{transition:none}}
+/* selector de idioma */
+.topr{display:flex;align-items:center;gap:18px}
+.langsel{position:relative}
+.langbtn{display:flex;align-items:center;gap:6px;height:38px;padding:0 12px;border-radius:19px;border:2px solid rgba(255,255,255,.55);background:transparent;color:#fff;font:700 14px/1 Archivo,sans-serif;cursor:pointer;letter-spacing:.5px}
+.langbtn svg{width:18px;height:18px;flex:none}
+.langbtn:hover,.langbtn[aria-expanded=true]{background:rgba(255,255,255,.14);border-color:#fff}
+.langbtn:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+.langmenu{position:absolute;right:0;top:calc(100% + 8px);z-index:60;background:var(--card);color:var(--ink);border-radius:14px;box-shadow:0 14px 40px rgba(0,0,0,.35);padding:6px;display:grid;min-width:172px}
+.langmenu[hidden]{display:none}
+.langmenu button{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:44px;padding:0 12px;border:0;border-radius:10px;background:none;color:inherit;font:600 15px/1 Archivo,sans-serif;text-align:left;cursor:pointer}
+.langmenu button:hover{background:var(--bg)}
+.langmenu button:focus-visible{outline:3px solid var(--red);outline-offset:-3px}
+.langmenu button[aria-checked=true]::after{content:"✓";color:var(--red);font-weight:800}
+/* botón flotante de Ko-fi: chico, en la esquina, se achica mientras jugás */
+.kofi{position:fixed;left:18px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:30;display:flex;align-items:center;gap:9px;height:46px;padding:0 16px 0 10px;border-radius:23px;background:var(--vin);color:#fff;text-decoration:none;box-shadow:0 8px 22px rgba(0,0,0,.3);opacity:.94;transition:opacity .2s,transform .2s}
+.kofi svg{width:28px;height:28px;color:var(--yel);flex:none}
+.kofi span{display:grid;line-height:1.1}
+.kofi b{font-size:14px}
+.kofi small{font-size:12px;color:#d8c9bd}
+.kofi:hover,.kofi:focus-visible{opacity:1;transform:translateY(-2px)}
+.kofi:focus-visible{outline:3px solid var(--yel);outline-offset:3px}
+.kofi[hidden]{display:none}
+body.midround .kofi{width:46px;padding:0;justify-content:center;opacity:.8}
+body.midround .kofi span{display:none}
+body.midround .kofi:hover,body.midround .kofi:focus-visible{opacity:1}
+body.haskofi footer{padding-bottom:96px}
+@media(max-width:600px){
+  .topr{gap:10px}
+  .langbtn{height:32px;padding:0 8px;font-size:12px;gap:4px;border-width:1.5px}
+  .langbtn svg{width:15px;height:15px}
+  .kofi,body.midround .kofi{left:14px;width:50px;height:50px;padding:0;justify-content:center;border-radius:50%;opacity:0;pointer-events:none;transform:translateY(14px)}
+  .kofi span{display:none}
+  body.pastband .kofi,body.midround.pastband .kofi{opacity:.94;pointer-events:auto;transform:none}
+}
+@media(max-width:380px){.stats{gap:7px}.stats div{font-size:10px}}
+
 </style>
 </head>
 <body>
 <header class="top">
   <div class="logo"><i></i>Songdle</div>
-  <div class="stats" aria-label="Estadísticas">
-    <div><b id="sPlayed">0</b>jugadas</div>
-    <div><b id="sPct">0%</b>aciertos</div>
-    <div><b id="sStreak">0</b>racha</div>
-    <div><b id="sBest">0</b>mejor</div>
+  <div class="topr">
+  <div class="stats" aria-label="Estadísticas" data-i18n-al="Estadísticas">
+    <div><b id="sPlayed">0</b><span data-i18n="jugadas">jugadas</span></div>
+    <div><b id="sPct">0%</b><span data-i18n="aciertos">aciertos</span></div>
+    <div><b id="sStreak">0</b><span data-i18n="racha">racha</span></div>
+    <div><b id="sBest">0</b><span data-i18n="mejor">mejor</span></div>
+  </div>
+  <div class="langsel">
+    <button class="langbtn" id="langBtn" aria-haspopup="true" aria-expanded="false" aria-label="Idioma del juego" data-i18n-al="Idioma del juego"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 12h18M12 3c2.6 2.6 3.8 5.6 3.8 9s-1.2 6.4-3.8 9c-2.6-2.6-3.8-5.6-3.8-9S9.4 5.6 12 3z" fill="none" stroke="currentColor" stroke-width="2"/></svg><span id="langCur">ES</span></button>
+    <div class="langmenu" id="langMenu" role="menu" hidden>
+      <button role="menuitemradio" data-lang="es" aria-checked="false" lang="es">Español</button>
+      <button role="menuitemradio" data-lang="en" aria-checked="false" lang="en">English</button>
+      <button role="menuitemradio" data-lang="pt" aria-checked="false" lang="pt">Português</button>
+    </div>
+  </div>
   </div>
 </header>
 
@@ -263,33 +309,33 @@ button,a,input[type=range],summary{touch-action:manipulation;-webkit-tap-highlig
     </div>
 
     <div class="panel">
-      <div class="modes" id="modes" role="group" aria-label="Modo de juego">
-        <button class="mode" data-m="solo" aria-pressed="true">Solo</button>
-        <button class="mode" data-m="room" aria-pressed="false">Sala online</button>
-        <button class="mode" data-m="party" aria-pressed="false">Fiesta · mismo celu</button>
-        <button class="mode" data-m="duel" aria-pressed="false">Duelo con código</button>
+      <div class="modes" id="modes" role="group" aria-label="Modo de juego" data-i18n-al="Modo de juego">
+        <button class="mode" data-m="solo" aria-pressed="true" data-i18n="Solo">Solo</button>
+        <button class="mode" data-m="room" aria-pressed="false" data-i18n="Sala online">Sala online</button>
+        <button class="mode" data-m="party" aria-pressed="false" data-i18n="Fiesta · mismo celu">Fiesta · mismo celu</button>
+        <button class="mode" data-m="duel" aria-pressed="false" data-i18n="Duelo con código">Duelo con código</button>
       </div>
       <div class="score" id="score" hidden></div>
       <div>
         <h1 id="title">¿Qué canción es?</h1>
-        <p class="sub" id="sub"><span class="long">Tenés 5 oportunidades: 0,2 s, 0,5 s, 2 s, 15 s y 30 s. Si fallás o saltás, escuchás un poco más. Amarillo = erraste el tema pero el artista es correcto. Si en los 30 s no la sacás, perdiste.</span><span class="short">5 oportunidades, de 0,2 s a 30 s. Amarillo = artista correcto.</span></p>
+        <p class="sub" id="sub"><span class="long" data-i18n="Tenés 5 oportunidades: 0,2 s, 0,5 s, 2 s, 15 s y 30 s. Si fallás o saltás, escuchás un poco más. Amarillo = erraste el tema pero el artista es correcto. Si en los 30 s no la sacás, perdiste.">Tenés 5 oportunidades: 0,2 s, 0,5 s, 2 s, 15 s y 30 s. Si fallás o saltás, escuchás un poco más. Amarillo = erraste el tema pero el artista es correcto. Si en los 30 s no la sacás, perdiste.</span><span class="short" data-i18n="5 oportunidades, de 0,2 s a 30 s. Amarillo = artista correcto.">5 oportunidades, de 0,2 s a 30 s. Amarillo = artista correcto.</span></p>
       </div>
       <div class="steps" id="steps"></div>
       <div class="play">
-        <button class="pbtn" id="playBtn" aria-label="Escuchar fragmento" disabled>
+        <button class="pbtn" id="playBtn" aria-label="Escuchar fragmento" data-i18n-al="Escuchar fragmento" disabled>
           <svg viewBox="0 0 24 24" id="playIco"><path d="M7 4.5v15l13-7.5z" fill="currentColor"/></svg>
         </button>
-        <div class="meter"><div class="bar"><i id="fill"></i></div><div class="ml" id="ml">Cargando canción…</div></div>
+        <div class="meter"><div class="bar"><i id="fill"></i></div><div class="ml" id="ml" data-i18n="Cargando canción…">Cargando canción…</div></div>
         <div class="vol">
           <button class="vbtn" id="muteBtn" aria-label="Silenciar"><svg viewBox="0 0 24 24" id="volIco"></svg></button>
-          <input type="range" id="vol" min="0" max="100" step="1" aria-label="Volumen">
+          <input type="range" id="vol" min="0" max="100" step="1" aria-label="Volumen" data-i18n-al="Volumen">
           <span id="volTxt">70%</span>
         </div>
       </div>
       <div class="gform" id="gform">
-        <input id="guess" type="text" autocomplete="off" placeholder="Escribí el tema o el artista…" aria-label="Tu respuesta" aria-autocomplete="list" aria-controls="sugg">
+        <input id="guess" type="text" autocomplete="off" placeholder="Escribí el tema o el artista…" data-i18n-ph="Escribí el tema o el artista…" aria-label="Tu respuesta" data-i18n-al="Tu respuesta" aria-autocomplete="list" aria-controls="sugg">
         <div class="row">
-          <button class="btn" id="goBtn">Adivinar</button>
+          <button class="btn" id="goBtn" data-i18n="Adivinar">Adivinar</button>
           <button class="btn ghost" id="skipBtn">Saltar</button>
         </div>
         <div class="sugg" id="sugg" role="listbox"></div>
@@ -301,56 +347,57 @@ button,a,input[type=range],summary{touch-action:manipulation;-webkit-tap-highlig
         <div><h2 id="rTitle"></h2><p id="rArtist"></p><p id="rYear" style="opacity:.85"></p></div>
         <div class="row">
           <button class="btn yel" id="nextBtn">Siguiente canción</button>
-          <button class="btn ghost" id="fullBtn">Escuchar 30 s</button>
-          <button class="btn ghost" id="copyBtn">Copiar resultado</button>
-          <a class="btn ghost" id="rLink" href="#" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;text-decoration:none">Abrir en Apple Music</a>
+          <button class="btn ghost" id="fullBtn" data-i18n="Escuchar 30 s">Escuchar 30 s</button>
+          <button class="btn ghost" id="copyBtn" data-i18n="Copiar resultado">Copiar resultado</button>
+          <a class="btn ghost" id="rLink" href="#" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;text-decoration:none" data-i18n="Abrir en Apple Music">Abrir en Apple Music</a>
         </div>
       </div>
     </div>
   </div>
 </section>
 
-<details class="optwrap" id="optwrap" open><summary><span>Filtros y estadísticas</span><small id="optSum"></small></summary>
+<details class="optwrap" id="optwrap" open><summary><span data-i18n="Filtros y estadísticas">Filtros y estadísticas</span><small id="optSum"></small></summary>
 <section class="opts">
   <div>
-    <h3>Épocas</h3>
+    <h3 data-i18n="Épocas">Épocas</h3>
     <div class="chips" id="decades"></div>
   </div>
   <div>
-    <h3>Idioma</h3>
+    <h3 data-i18n="Idioma">Idioma</h3>
     <div class="chips" id="langs"></div>
   </div>
   <div>
-    <h3>Estilo</h3>
+    <h3 data-i18n="Estilo">Estilo</h3>
     <div class="chips" id="gens"></div>
   </div>
   <div>
-    <h3>Listas</h3>
+    <h3 data-i18n="Listas">Listas</h3>
     <div class="chips" id="srcs"></div>
   </div>
   <div>
-    <h3>Dificultad</h3>
+    <h3 data-i18n="Dificultad">Dificultad</h3>
     <div class="chips" id="diffs"></div>
     <p class="note" id="diffNote"></p>
     <p class="note" id="poolNote"></p>
   </div>
   <div>
-    <h3>En qué etapa la sacás</h3>
+    <h3 data-i18n="En qué etapa la sacás">En qué etapa la sacás</h3>
     <div class="dist" id="dist"></div>
   </div>
 </section>
 </details>
 <button class="chatfab" id="chatFab" hidden aria-label="Abrir chat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-5 4v-4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z" fill="currentColor"/><circle cx="8" cy="11" r="1.4" fill="#ffc93c"/><circle cx="12" cy="11" r="1.4" fill="#ffc93c"/><circle cx="16" cy="11" r="1.4" fill="#ffc93c"/></svg><span class="badge" id="chatBadge" hidden>0</span></button>
 <div class="chatback" id="chatBack" hidden></div>
-<section class="chat" id="chat" hidden aria-label="Chat de la sala">
-  <header><div><b>Chat de la sala</b><small id="chatWho"></small></div><button id="chatClose" aria-label="Cerrar chat">✕</button></header>
+<section class="chat" id="chat" hidden aria-label="Chat de la sala" data-i18n-al="Chat de la sala">
+  <header><div><b data-i18n="Chat de la sala">Chat de la sala</b><small id="chatWho"></small></div><button id="chatClose" aria-label="Cerrar chat" data-i18n-al="Cerrar chat">✕</button></header>
   <div class="chatlog" id="chatLog" aria-live="polite"></div>
   <div class="chatreact" id="chatReact"></div>
-  <form class="chatform" id="chatForm" autocomplete="off"><input id="chatIn" maxlength="200" placeholder="Escribí un mensaje…" aria-label="Mensaje"><button class="chatsend" aria-label="Enviar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20.5 21 12 3 3.5v6.6L15 12 3 13.9z" fill="currentColor"/></svg></button></form>
+  <form class="chatform" id="chatForm" autocomplete="off"><input id="chatIn" maxlength="200" placeholder="Escribí un mensaje…" data-i18n-ph="Escribí un mensaje…" aria-label="Mensaje" data-i18n-al="Mensaje"><button class="chatsend" aria-label="Enviar" data-i18n-al="Enviar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20.5 21 12 3 3.5v6.6L15 12 3 13.9z" fill="currentColor"/></svg></button></form>
 </section>
+<a class="kofi" id="kofi" hidden target="_blank" rel="noopener" aria-label="Apoyá Songdle en Ko-fi" data-i18n-al="Apoyá Songdle en Ko-fi" title="Apoyá Songdle en Ko-fi" data-i18n-ti="Apoyá Songdle en Ko-fi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 8.5h13.5v4.5a6 6 0 0 1-6 6H9.5a6 6 0 0 1-6-6V8.5z" fill="currentColor"/><path d="M17 10h1.4a2.6 2.6 0 0 1 0 5.2H16.6" stroke="currentColor" stroke-width="2" fill="none"/><path d="M7.4 12c0-1.1 1.6-1.7 2.6-.5 1-1.2 2.6-.6 2.6.5 0 1.4-2.6 2.9-2.6 2.9S7.4 13.4 7.4 12z" fill="#d9312a"/><path d="M7.5 3.2c-.6.9.6 1.4 0 2.6M11 3.2c-.6.9.6 1.4 0 2.6" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg><span><b data-i18n="Apoyá Songdle">Apoyá Songdle</b><small data-i18n="invitame un café">invitame un café</small></span></a>
 <div class="modal" id="modal" hidden><div class="mbox" id="mbox" role="dialog" aria-modal="true"></div></div>
 <footer>
-  <p class="note">Los fragmentos son las vistas previas oficiales de 30 s de Apple (iTunes Search API), así que hace falta internet. A veces la vista previa no arranca desde el principio del tema: es la parte que eligió Apple. Banco: casi 1.700 canciones conocidas de 1980 a 2025, más las playlists “T_T” (con tus Me gusta) y “#” (en total casi 3.000) (pop, rock, rap, trap, reggaetón, urbano, cumbia, salsa, rock argentino y en español).</p>
+  <p class="note" data-i18n="Los fragmentos son las vistas previas oficiales de 30 s de Apple (iTunes Search API), así que hace falta internet. A veces la vista previa no arranca desde el principio del tema: es la parte que eligió Apple. Banco: unas 2.500 canciones de 1980 a hoy (pop, rock, rap, trap, reggaetón, urbano, cumbia, salsa, rock argentino y mucho más).">Los fragmentos son las vistas previas oficiales de 30 s de Apple (iTunes Search API), así que hace falta internet. A veces la vista previa no arranca desde el principio del tema: es la parte que eligió Apple. Banco: unas 2.500 canciones de 1980 a hoy (pop, rock, rap, trap, reggaetón, urbano, cumbia, salsa, rock argentino y mucho más).</p>
 </footer>
 
 <script>
@@ -3314,6 +3361,89 @@ const ES=`1980|Radio Futura|Enamorado de la Moda Juvenil|||e|||1231167951
 2025|Bizarrap|Fruto|Milo J||u||1|1709901892
 2025|Bizarrap|Penas de Antaño|Milo J||u||1|1709901893`;
 
+/* ---------- idiomas de la interfaz ---------- */
+const TX={
+'jugadas':['played','jogadas'],'aciertos':['win rate','acertos'],'racha':['streak','sequência'],'mejor':['best','melhor'],
+'Estadísticas':['Statistics','Estatísticas'],'Modo de juego':['Game mode','Modo de jogo'],
+'Solo':['Solo','Solo'],'Sala online':['Online room','Sala online'],'Fiesta · mismo celu':['Party · one phone','Festa · mesmo celular'],'Duelo con código':['Duel with code','Duelo com código'],
+'¿Qué canción es?':['What song is it?','Que música é essa?'],
+'Tenés 5 oportunidades: 0,2 s, 0,5 s, 2 s, 15 s y 30 s. Si fallás o saltás, escuchás un poco más. Amarillo = erraste el tema pero el artista es correcto. Si en los 30 s no la sacás, perdiste.':['You get 5 tries: 0.2 s, 0.5 s, 2 s, 15 s and 30 s. If you miss or skip, you hear a bit more. Yellow = wrong song but right artist. If you don’t get it by 30 s, you lose.','Você tem 5 chances: 0,2 s, 0,5 s, 2 s, 15 s e 30 s. Se errar ou pular, ouve um pouco mais. Amarelo = música errada, mas artista certo. Se não acertar até os 30 s, perdeu.'],
+'5 oportunidades, de 0,2 s a 30 s. Amarillo = artista correcto.':['5 tries, from 0.2 s to 30 s. Yellow = right artist.','5 chances, de 0,2 s a 30 s. Amarelo = artista certo.'],
+'Escuchar fragmento':['Play clip','Ouvir trecho'],'Cargando canción…':['Loading song…','Carregando música…'],
+'Silenciar':['Mute','Silenciar'],'Activar sonido':['Unmute','Ativar som'],'Volumen':['Volume','Volume'],'mudo':['muted','mudo'],
+'Escribí el tema o el artista…':['Type the song or the artist…','Digite a música ou o artista…'],'Tu respuesta':['Your answer','Sua resposta'],
+'Adivinar':['Guess','Chutar'],'Saltar':['Skip','Pular'],'Saltar → {0}':['Skip → {0}','Pular → {0}'],'Rendirse':['Give up','Desistir'],
+'Siguiente canción':['Next song','Próxima música'],'Escuchar 30 s':['Play 30 s','Ouvir 30 s'],'Copiar resultado':['Copy result','Copiar resultado'],'Abrir en Apple Music':['Open in Apple Music','Abrir no Apple Music'],
+'Filtros y estadísticas':['Filters and stats','Filtros e estatísticas'],'Épocas':['Decades','Épocas'],'Idioma':['Language','Idioma'],'Estilo':['Genre','Estilo'],'Listas':['Lists','Listas'],'Dificultad':['Difficulty','Dificuldade'],'En qué etapa la sacás':['When you get it','Em que etapa você acerta'],
+'Abrir chat':['Open chat','Abrir chat'],'Abrir chat ({0} mensajes nuevos)':['Open chat ({0} new messages)','Abrir chat ({0} mensagens novas)'],'Chat de la sala':['Room chat','Chat da sala'],'Cerrar chat':['Close chat','Fechar chat'],'Escribí un mensaje…':['Write a message…','Escreva uma mensagem…'],'Mensaje':['Message','Mensagem'],'Enviar':['Send','Enviar'],'Reaccionar':['React','Reagir'],
+'Los fragmentos son las vistas previas oficiales de 30 s de Apple (iTunes Search API), así que hace falta internet. A veces la vista previa no arranca desde el principio del tema: es la parte que eligió Apple. Banco: unas 2.500 canciones de 1980 a hoy (pop, rock, rap, trap, reggaetón, urbano, cumbia, salsa, rock argentino y mucho más).':['Clips are Apple’s official 30-second previews (iTunes Search API), so you need internet. Sometimes the preview doesn’t start at the beginning of the song: that’s the part Apple picked. Song bank: about 2,500 songs from 1980 to today (pop, rock, rap, trap, reggaeton, urban, cumbia, salsa, Argentine rock and much more).','Os trechos são as prévias oficiais de 30 s da Apple (iTunes Search API), então precisa de internet. Às vezes a prévia não começa do início da música: é a parte que a Apple escolheu. Banco: cerca de 2.500 músicas de 1980 até hoje (pop, rock, rap, trap, reggaeton, urbano, cumbia, salsa, rock argentino e muito mais).'],
+'Idioma del juego':['Game language','Idioma do jogo'],'Apoyá Songdle':['Support Songdle','Apoie o Songdle'],'Apoyá Songdle en Ko-fi':['Support Songdle on Ko-fi','Apoie o Songdle no Ko-fi'],'invitame un café':['buy me a coffee','me paga um café'],
+/* filtros */
+'Antes de 1980':['Before 1980','Antes de 1980'],'Todas':['All','Todos'],'Inglés / internacional':['English / international','Inglês / internacional'],'Español / latino':['Spanish / Latin','Espanhol / latino'],
+'Pop':['Pop','Pop'],'Rock':['Rock','Rock'],'Rap / Hip hop':['Rap / Hip hop','Rap / Hip hop'],'Electrónica / Dance':['Electronic / Dance','Eletrônica / Dance'],'Rock en español':['Spanish-language rock','Rock em espanhol'],'Pop latino':['Latin pop','Pop latino'],'Urbano / Reggaetón':['Urban / Reggaeton','Urbano / Reggaeton'],'Tropical / Cumbia':['Tropical / Cumbia','Tropical / Cumbia'],'Bandas sonoras / Juegos':['Soundtracks / Games','Trilhas sonoras / Jogos'],
+'Banco Songdle':['Songdle bank','Banco Songdle'],'Fácil':['Easy','Fácil'],'Normal':['Normal','Normal'],'Difícil':['Hard','Difícil'],
+'Solo los hits más conocidos.':['Only the biggest hits.','Só os hits mais conhecidos.'],'Todo el banco.':['The whole bank.','O banco inteiro.'],'Sin los hits más obvios: para expertos.':['No obvious hits: for experts.','Sem os hits mais óbvios: para especialistas.'],
+'{0} canciones con estos filtros':['{0} songs with these filters','{0} músicas com estes filtros'],'{0} canciones con estos filtros (de {1} en total).':['{0} songs with these filters (out of {1}).','{0} músicas com estes filtros (de {1} no total).'],'Son pocas: sumá épocas o estilos.':['That’s not many: add decades or genres.','São poucas: adicione épocas ou estilos.'],
+'En la sala se usan los filtros del anfitrión.':['The room uses the host’s filters.','A sala usa os filtros do anfitrião.'],'En un duelo se usan los filtros del código: no se pueden cambiar.':['A duel uses the code’s filters: they can’t be changed.','Um duelo usa os filtros do código: não dá para mudar.'],
+/* juego */
+'El navegador no dejó reproducir. Tocá play de nuevo.':['The browser blocked playback. Tap play again.','O navegador bloqueou o som. Toque play de novo.'],'¡Copiado!':['Copied!','Copiado!'],
+'¡acierto!':['got it!','acertou!'],'saltada':['skipped','pulada'],'error':['wrong','erro'],'casi':['close','quase'],'ahora':['now','agora'],'Saltada':['Skipped','Pulada'],'artista correcto':['right artist','artista certo'],
+'Escuchá el fragmento completo con “Escuchar 30 s”':['Hear the whole clip with “Play 30 s”','Ouça o trecho inteiro com “Ouvir 30 s”'],'Fragmento de {0}':['{0} clip','Trecho de {0}'],' · si fallás pasás a {0}':[' · miss and you get {0}',' · se errar, vai para {0}'],' · última oportunidad':[' · last chance',' · última chance'],
+'Perdí':['Lost','Perdi'],'Turno de {0}':['{0}’s turn','Vez de {0}'],'Buscando una canción…':['Finding a song…','Procurando uma música…'],
+'No hay canciones con esos filtros.':['No songs match those filters.','Não há músicas com esses filtros.'],'Sumá épocas, idiomas o estilos abajo.':['Add decades, languages or genres below.','Adicione épocas, idiomas ou estilos abaixo.'],
+'Sin conexión con iTunes.':['Can’t reach iTunes.','Sem conexão com o iTunes.'],'No pude traer la canción. Revisá internet y tocá':['Couldn’t load the song. Check your internet and tap','Não consegui carregar a música. Verifique a internet e toque'],'Reintentar':['Retry','Tentar de novo'],
+'Ver resultados':['See results','Ver resultados'],'Ver resultado':['See result','Ver resultado'],'Siguiente ({0}/{1})':['Next ({0}/{1})','Próxima ({0}/{1})'],
+'¡La sacaste en {0}! +{1}':['You got it in {0}! +{1}','Acertou em {0}! +{1}'],'Perdiste… era esta':['You lost… it was this one','Você perdeu… era esta'],'No la sacaste… era esta':['You didn’t get it… it was this one','Não acertou… era esta'],
+'Tapa de {0}':['Cover of {0}','Capa de {0}'],'Esperando a que terminen los demás…':['Waiting for the others to finish…','Esperando os outros terminarem…'],
+'Escribí algo o elegí de la lista.':['Type something or pick from the list.','Digite algo ou escolha da lista.'],'¡Casi! El artista es correcto, pero no es esa canción.':['Close! Right artist, wrong song.','Quase! Artista certo, mas não é essa música.'],'No es esa. Escuchá un poco más.':['Not that one. Listen a bit more.','Não é essa. Ouça um pouco mais.'],
+'— la saqué en {0}':['— got it in {0}','— acertei em {0}'],'— no la saqué':['— didn’t get it','— não acertei'],'Racha':['Streak','Sequência'],
+'{0} canciones':['{0} songs','{0} músicas'],' · se muestran {0}, seguí escribiendo para achicar la lista':[' · showing {0}, keep typing to narrow it down',' · mostrando {0}, continue digitando para filtrar'],' · deslizá para ver todas':[' · scroll to see all',' · role para ver todas'],'con':['with','com'],
+'Ronda':['Round','Rodada'],'Duelo':['Duel','Duelo'],'Canción':['Song','Música'],'Sala':['Room','Sala'],
+/* fiesta */
+'Jugador':['Player','Jogador'],'Jugador {0}':['Player {0}','Jogador {0}'],'¿Salir de la sala?':['Leave the room?','Sair da sala?'],'Si salís, dejás la partida en curso.':['If you leave, you quit the current game.','Se sair, você abandona a partida.'],'Salir':['Leave','Sair'],'Seguir jugando':['Keep playing','Continuar jogando'],
+'Modo fiesta':['Party mode','Modo festa'],'Juegan por turnos en este celular: cada uno escucha su canción y se pasan el teléfono. Gana el que suma más puntos.':['Take turns on this phone: each player hears their song and passes the phone along. Most points wins.','Joguem por turnos neste celular: cada um ouve sua música e passa o telefone. Ganha quem fizer mais pontos.'],
+'Puntos':['Points','Pontos'],'Nombre del jugador {0}':['Player {0} name','Nome do jogador {0}'],'Quitar jugador':['Remove player','Remover jogador'],'Agregar jugador':['Add player','Adicionar jogador'],'Canciones por jugador':['Songs per player','Músicas por jogador'],'Empezar':['Start','Começar'],'Cancelar':['Cancel','Cancelar'],
+'Ronda {0} de {1}':['Round {0} of {1}','Rodada {0} de {1}'],'Le toca a {0}':['{0}’s turn','Vez de {0}'],'Pasale el celular. Los demás, ¡no soplen!':['Hand them the phone. Everyone else: no hints!','Passe o celular. Os outros: nada de soprar!'],'¡Estoy listo!':['I’m ready!','Estou pronto!'],
+'¡Empate!':['It’s a tie!','Empate!'],'¡Ganó {0}!':['{0} wins!','{0} venceu!'],'{0} de {1} acertadas':['{0} of {1} correct','{0} de {1} certas'],'Revancha':['Rematch','Revanche'],'Copiar resultados':['Copy results','Copiar resultados'],'Volver a modo solo':['Back to solo','Voltar ao modo solo'],
+/* duelo */
+'Ese duelo no tiene suficientes canciones.':['That duel doesn’t have enough songs.','Esse duelo não tem músicas suficientes.'],
+'Para jugar contra un amigo, cada uno en su celular. Con el mismo código les tocan las mismas canciones, en el mismo orden.':['Play against a friend, each on your own phone. The same code gives you the same songs, in the same order.','Para jogar contra um amigo, cada um no seu celular. Com o mesmo código vocês recebem as mesmas músicas, na mesma ordem.'],
+'Crear un duelo':['Create a duel','Criar um duelo'],'Usa los filtros que tenés elegidos ahora (épocas, idioma, estilo y dificultad).':['Uses the filters you have selected now (decades, language, genre and difficulty).','Usa os filtros que você escolheu agora (épocas, idioma, estilo e dificuldade).'],'Crear código':['Create code','Criar código'],'Unirme a un duelo':['Join a duel','Entrar em um duelo'],'Ej:':['E.g.:','Ex.:'],'Código del duelo':['Duel code','Código do duelo'],'Jugar':['Play','Jogar'],
+'Faltan canciones':['Not enough songs','Faltam músicas'],'Con los filtros actuales no alcanzan. Sumá épocas o estilos.':['There aren’t enough with the current filters. Add decades or genres.','Com os filtros atuais não dá. Adicione épocas ou estilos.'],'Volver':['Back','Voltar'],
+'🎵 Te desafío a un Songdle: {0} canciones.':['🎵 I challenge you to a Songdle: {0} songs.','🎵 Te desafio para um Songdle: {0} músicas.'],'Código':['Code','Código'],'Tu código de duelo':['Your duel code','Seu código de duelo'],
+'Mandáselo a tu amigo. Él abre Songdle, toca <b>Duelo</b> → <b>Unirme</b> y lo escribe. Cuando terminen, se pasan el resultado.':['Send it to your friend. They open Songdle, tap <b>Duel</b> → <b>Join</b> and type it. When you’re done, share your results.','Mande para o seu amigo. Ele abre o Songdle, toca em <b>Duelo</b> → <b>Entrar</b> e digita. Quando terminarem, troquem o resultado.'],
+'Los dos tienen que usar la misma versión de Songdle.':['You both need the same version of Songdle.','Os dois precisam usar a mesma versão do Songdle.'],'Jugar ahora':['Play now','Jogar agora'],'Copiar invitación':['Copy invite','Copiar convite'],'Ese código no es válido. Revisalo.':['That code isn’t valid. Check it.','Esse código não é válido. Confira.'],
+'{0} puntos':['{0} points','{0} pontos'],'{0}/{1} acertadas':['{0}/{1} correct','{0}/{1} certas'],'Acertaste {0} de {1} en el duelo <b>{2}</b>. Mandale el resultado a tu amigo para comparar.':['You got {0} of {1} in duel <b>{2}</b>. Send your result to your friend to compare.','Você acertou {0} de {1} no duelo <b>{2}</b>. Mande o resultado para o seu amigo comparar.'],'Otro duelo':['Another duel','Outro duelo'],'Modo solo':['Solo mode','Modo solo'],
+/* sala */
+'Jugá en vivo contra amigos, cada uno en su PC o celular. Suena la misma canción para todos al mismo tiempo y el marcador se ve en vivo.':['Play live against friends, each on their own computer or phone. Everyone hears the same song at the same time, with a live scoreboard.','Jogue ao vivo contra amigos, cada um no seu PC ou celular. Toca a mesma música para todos ao mesmo tempo e o placar aparece ao vivo.'],
+'Tu nombre':['Your name','Seu nome'],'Crear una sala':['Create a room','Criar uma sala'],'Te doy un código para pasarle a tus amigos. Se usan tus filtros de abajo.':['You get a code to share with your friends. Your filters below are used.','Você recebe um código para passar aos amigos. Seus filtros abaixo são usados.'],'Crear sala':['Create room','Criar sala'],'Entrar a una sala':['Join a room','Entrar em uma sala'],'Código, ej:':['Code, e.g.:','Código, ex.:'],'Código de la sala':['Room code','Código da sala'],'Entrar':['Join','Entrar'],
+'Hace falta internet. Todos tienen que usar la misma versión de Songdle.':['You need internet. Everyone needs the same version of Songdle.','Precisa de internet. Todos precisam usar a mesma versão do Songdle.'],'El código tiene 5 letras o números.':['The code has 5 letters or numbers.','O código tem 5 letras ou números.'],
+'Un momento…':['One moment…','Um momento…'],'Ups':['Oops','Ops'],'Sala {0}':['Room {0}','Sala {0}'],'Esperando que empiece la partida…':['Waiting for the game to start…','Esperando a partida começar…'],
+'Sala creada. Pasale el código {0} a tus amigos.':['Room created. Share the code {0} with your friends.','Sala criada. Passe o código {0} para seus amigos.'],'Creando sala…':['Creating room…','Criando sala…'],
+'No pude cargar el sistema de salas. Revisá la conexión a internet.':['Couldn’t load the room system. Check your internet connection.','Não consegui carregar o sistema de salas. Verifique sua conexão.'],'Este navegador no permite salas online.':['This browser doesn’t support online rooms.','Este navegador não permite salas online.'],
+'{0} salió de la sala':['{0} left the room','{0} saiu da sala'],'{0} entró a la sala':['{0} joined the room','{0} entrou na sala'],'Se perdió la conexión de la sala ({0}).':['The room connection was lost ({0}).','A conexão da sala caiu ({0}).'],'Entrando a la sala {0}…':['Joining room {0}…','Entrando na sala {0}…'],
+'No pude entrar a la sala {0}. Revisá el código o que el anfitrión siga conectado.':['Couldn’t join room {0}. Check the code and that the host is still connected.','Não consegui entrar na sala {0}. Confira o código ou se o anfitrião continua conectado.'],'Se cortó la conexión con el anfitrión de la sala.':['The connection to the host was lost.','A conexão com o anfitrião caiu.'],
+'No encontré la sala {0}. Revisá el código.':['Couldn’t find room {0}. Check the code.','Não encontrei a sala {0}. Confira o código.'],'Error de conexión ({0}).':['Connection error ({0}).','Erro de conexão ({0}).'],
+'Tenés una versión distinta del juego que el anfitrión. Usen el mismo archivo.':['You have a different version of the game than the host. Reload the page.','Sua versão do jogo é diferente da do anfitrião. Recarregue a página.'],'La sala está llena (máximo 8).':['The room is full (max 8).','A sala está cheia (máximo 8).'],'La sala rechazó la conexión.':['The room refused the connection.','A sala recusou a conexão.'],
+'sin bonus por velocidad':['no speed bonus','sem bônus de velocidade'],'+2 al más rápido':['+2 to the fastest','+2 para o mais rápido'],'+3/+2/+1 a los 3 más rápidos':['+3/+2/+1 to the 3 fastest','+3/+2/+1 para os 3 mais rápidos'],'+3 / +2 / +1 a los 3 más rápidos':['+3 / +2 / +1 to the 3 fastest','+3 / +2 / +1 para os 3 mais rápidos'],
+'{0} s por canción':['{0} s per song','{0} s por música'],'fijos (3 por acierto)':['fixed (3 per hit)','fixos (3 por acerto)'],'según la etapa':['by stage','conforme a etapa'],'Velocidad':['Speed','Velocidade'],'todas':['all','todas'],'todos':['all','todos'],
+'🎵 ¡Vení a jugar Songdle conmigo! Entrá a Sala online → Entrar a una sala con el código: {0}':['🎵 Come play Songdle with me! Go to Online room → Join a room with the code: {0}','🎵 Vem jogar Songdle comigo! Entre em Sala online → Entrar em uma sala com o código: {0}'],
+'Tu sala está lista':['Your room is ready','Sua sala está pronta'],'Estás en la sala':['You’re in the room','Você está na sala'],'Pasale este código a tus amigos. Cuando estén todos, tocá <b>Empezar</b>.':['Share this code with your friends. When everyone’s in, tap <b>Start</b>.','Passe este código para seus amigos. Quando todos estiverem, toque em <b>Começar</b>.'],'Esperando que el anfitrión empiece la partida…':['Waiting for the host to start the game…','Esperando o anfitrião começar a partida…'],
+'vos':['you','você'],'anfitrión':['host','anfitrião'],'Configurá la partida':['Set up the game','Configure a partida'],'Canciones':['Songs','Músicas'],'Tiempo por canción':['Time per song','Tempo por música'],'Puntos según la etapa':['Points by stage','Pontos conforme a etapa'],
+'Sí: 0,2 s = 5 · 0,5 s = 4 · 2 s = 3 · 15 s = 2 · 30 s = 1':['Yes: 0.2 s = 5 · 0.5 s = 4 · 2 s = 3 · 15 s = 2 · 30 s = 1','Sim: 0,2 s = 5 · 0,5 s = 4 · 2 s = 3 · 15 s = 2 · 30 s = 1'],'No: todo acierto vale 3':['No: every hit is worth 3','Não: todo acerto vale 3'],'Bonus por velocidad':['Speed bonus','Bônus de velocidade'],'No':['No','Não'],
+'{0} canciones disponibles con esta configuración.':['{0} songs available with this setup.','{0} músicas disponíveis com esta configuração.'],'Son menos que las canciones de la partida: sumá épocas, estilos o listas.':['That’s fewer than the game needs: add decades, genres or lists.','São menos que as músicas da partida: adicione épocas, estilos ou listas.'],
+'Configuración de la partida':['Game settings','Configuração da partida'],'Esperando jugadores…':['Waiting for players…','Esperando jogadores…'],
+'Cargando la próxima canción…':['Loading the next song…','Carregando a próxima música…'],'Preparando el fragmento para todos…':['Getting the clip ready for everyone…','Preparando o trecho para todos…'],'Canción {0} de {1}':['Song {0} of {1}','Música {0} de {1}'],'Cargando el fragmento…':['Loading the clip…','Carregando o trecho…'],
+'¡Se terminó el tiempo! Era esta':['Time’s up! It was this one','O tempo acabou! Era esta'],'Siguiente canción (para todos)':['Next song (for everyone)','Próxima música (para todos)'],'Esta ronda: {0}':['This round: {0}','Esta rodada: {0}'],' — esperá los resultados…':[' — wait for the results…',' — espere os resultados…'],' — esperando al anfitrión…':[' — waiting for the host…',' — esperando o anfitrião…'],
+'{0} s promedio':['{0} s average','{0} s em média'],'+{0} por velocidad':['+{0} for speed','+{0} por velocidade'],'Desempate: más canciones acertadas y después el menor tiempo promedio.':['Tiebreak: most songs correct, then lowest average time.','Desempate: mais músicas certas e depois o menor tempo médio.'],'Salir de la sala':['Leave room','Sair da sala'],'Si el anfitrión arma la revancha, entrás solo.':['If the host sets up a rematch, you’ll join automatically.','Se o anfitrião fizer a revanche, você entra automaticamente.'],
+'desconectado':['disconnected','desconectado'],'🙈 Mensaje oculto: menciona la canción. Lo ves cuando termines la ronda.':['🙈 Hidden message: it mentions the song. You’ll see it when you finish the round.','🙈 Mensagem oculta: menciona a música. Você vê quando terminar a rodada.'],'Todavía no hay mensajes. ¡Saludá!':['No messages yet. Say hi!','Ainda não há mensagens. Dê um oi!'],'{0} jugador':['{0} player','{0} jogador'],'{0} jugadores':['{0} players','{0} jogadores']
+};
+const UI_LANGS=[['es','Español','ES'],['en','English','EN'],['pt','Português','PT']];
+let LANG=(()=>{try{const v=JSON.parse(localStorage.getItem('songdle_uilang')||'null');if(['es','en','pt'].includes(v))return v}catch(e){}
+  const n=(navigator.language||'es').toLowerCase();return n.startsWith('pt')?'pt':n.startsWith('es')?'es':'en'})();
+function tr(s,...a){const i=LANG==='en'?0:LANG==='pt'?1:-1;let r=(i>=0&&TX[s]&&TX[s][i])||s;return a.length?r.replace(/\{(\d)\}/g,(m,k)=>a[k]):r}
+/* link de Ko-fi: si queda vacío, el botón no se muestra */
+const KOFI_URL='';
 const list=s=>s?s.split(', ').filter(Boolean):[];
 const parse=(txt,lang)=>txt.trim().split('\n').map(l=>{const [y,a,t,f,r,g,h,src,tid]=l.split('|');const feat=list(f);
   if(a==='Bizarrap'&&t.includes(': Bzrp'))feat.push(t.split(':')[0]);
@@ -3348,19 +3478,19 @@ const activeF=()=>mode.type==='duel'?mode.f:filt;
 /* ---------- filtros ---------- */
 const poolOf=f=>BANK.filter(s=>s.tid!=='x'&&f.dec.includes(decOf(s.y))&&[...s.src].some(c=>f.src.includes(c))&&(f.lang==='all'||s.lang===f.lang)&&f.gen.includes(s.g)&&(f.diff==='normal'||(f.diff==='easy'?s.h:!s.h)));
 const pool=()=>poolOf(activeF());
-function chips(arr,isOn,attr){return arr.map(([k,l])=>`<button class="chip" ${attr}="${k}" aria-pressed="${isOn(k)}">${l}</button>`).join('')}
+function chips(arr,isOn,attr){return arr.map(([k,l])=>`<button class="chip" ${attr}="${k}" aria-pressed="${isOn(k)}">${tr(l)}</button>`).join('')}
 function renderFilters(){
   const f=activeF(),lock=mode.type==='duel'||(mode.type==='room'&&room&&room.role==='guest');
   $('decades').innerHTML=chips(DEC,d=>f.dec.includes(d),'data-d');
   $('langs').innerHTML=chips(LANGS,k=>f.lang===k,'data-l');
   $('gens').innerHTML=chips(GEN,k=>f.gen.includes(k),'data-g');
   $('diffs').innerHTML=chips(DIFF,k=>f.diff===k,'data-f');
-  $('srcs').innerHTML=chips(SRCS.map(([k,l])=>[k,l+' ('+BANK.filter(s=>s.src.includes(k)).length+')']),k=>f.src.includes(k),'data-s');
-  $('diffNote').textContent=DIFF_TXT[f.diff];
+  $('srcs').innerHTML=chips(SRCS.map(([k,l])=>[k,tr(l)+' ('+BANK.filter(s=>s.src.includes(k)&&s.tid!=='x').length+')']),k=>f.src.includes(k),'data-s');
+  $('diffNote').textContent=tr(DIFF_TXT[f.diff]);
   document.querySelectorAll('.opts .chip').forEach(b=>b.disabled=lock);
   const n=pool().length;
-  if($('optSum'))$('optSum').textContent=n+' canciones con estos filtros';
-  $('poolNote').textContent=lock?(mode.type==='room'?'En la sala se usan los filtros del anfitrión.':'En un duelo se usan los filtros del código: no se pueden cambiar.'):(n+' canciones con estos filtros (de '+BANK.length+' en total).'+(n<10?' Son pocas: sumá épocas o estilos.':''));
+  if($('optSum'))$('optSum').textContent=tr('{0} canciones con estos filtros',n);
+  $('poolNote').textContent=lock?tr(mode.type==='room'?'En la sala se usan los filtros del anfitrión.':'En un duelo se usan los filtros del código: no se pueden cambiar.'):(tr('{0} canciones con estos filtros (de {1} en total).',n,BANK.filter(s=>s.tid!=='x').length)+(n<10?' '+tr('Son pocas: sumá épocas o estilos.'):''));
 }
 function toggle(arr,v){return arr.includes(v)?(arr.length>1?arr.filter(x=>x!==v):arr):[...arr,v]}
 document.querySelector('.opts').addEventListener('click',e=>{
@@ -3434,8 +3564,8 @@ const volLevel=()=>muted?0:(vol/100)**2;
 function applyVol(){
   if(volN)volN.gain.setTargetAtTime(volLevel(),actx.currentTime,0.02);
   if(cur&&cur.info&&cur.info.audio&&cur.info.audio.el)cur.info.audio.el.volume=Math.min(1,volLevel());
-  $('vol').value=vol;$('volTxt').textContent=muted?'mudo':vol+'%';
-  $('muteBtn').setAttribute('aria-label',muted?'Activar sonido':'Silenciar');
+  $('vol').value=vol;$('volTxt').textContent=muted?tr('mudo'):vol+'%';
+  $('muteBtn').setAttribute('aria-label',tr(muted?'Activar sonido':'Silenciar'));
   $('volIco').innerHTML='<path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/>'+(muted||vol===0?'<path d="M16 9l5 6M21 9l-5 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>':(vol>50?'<path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/>':'<path d="M16 8.5a5 5 0 0 1 0 7" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/>'));
   store.set('vol',vol);store.set('muted',muted);
 }
@@ -3488,7 +3618,7 @@ function playClip(limit){
   }else{const el=A.el;el.volume=Math.min(1,volLevel());el.currentTime=0;
     el.play().then(()=>{const tick=()=>{const e=el.currentTime;$('fill').style.width=Math.min(100,e/limit*100)+'%';
       if(e>=limit||el.ended){done();return}raf=requestAnimationFrame(tick)};tick();})
-    .catch(()=>{stopAudio();$('msg').textContent='El navegador no dejó reproducir. Tocá play de nuevo.'});}
+    .catch(()=>{stopAudio();$('msg').textContent=tr('El navegador no dejó reproducir. Tocá play de nuevo.')});}
 }
 
 /* ---------- modal ---------- */
@@ -3505,7 +3635,7 @@ $('modal').addEventListener('click',e=>{
 });
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('modal').hidden&&$('modal').dataset.closable)closeModal()});
 function copyText(t,btn){
-  const ok=()=>{if(!btn)return;const o=btn.textContent;btn.textContent='¡Copiado!';setTimeout(()=>btn.textContent=o,1600)};
+  const ok=()=>{if(!btn)return;const o=btn.textContent;btn.textContent=tr('¡Copiado!');setTimeout(()=>btn.textContent=o,1600)};
   const fail=()=>{const p=$('mbox').querySelector('.share')||$('msg');p.textContent=t};
   try{navigator.clipboard.writeText(t).then(ok,fail)}catch(e){fail()}
 }
@@ -3515,7 +3645,7 @@ const sq=at=>LBL.map((l,i)=>{const a=at[i];return a?({win:'🟩',part:'🟨',ski
 function setModeButtons(){document.querySelectorAll('#modes .mode').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===mode.type))}
 $('modes').addEventListener('click',e=>{const b=e.target.closest('.mode');if(!b)return;
   if(mode.type==='room'){if(b.dataset.m==='room'){if(room&&room.view&&room.view.phase==='lobby')roomLobby();return}
-    openModal('<h2>¿Salir de la sala?</h2><p>Si salís, dejás la partida en curso.</p><div class="row"><button class="btn red" data-a="y">Salir</button><button class="btn line" data-a="n">Seguir jugando</button></div>',{y:()=>{closeModal();leaveRoom();startSolo()},n:closeModal},true);return}
+    openModal(`<h2>${tr('¿Salir de la sala?')}</h2><p>${tr('Si salís, dejás la partida en curso.')}</p><div class="row"><button class="btn red" data-a="y">${tr('Salir')}</button><button class="btn line" data-a="n">${tr('Seguir jugando')}</button></div>`,{y:()=>{closeModal();leaveRoom();startSolo()},n:closeModal},true);return}
   if(b.dataset.m==='solo'){if(mode.type!=='solo'){startSolo()}}
   else if(b.dataset.m==='party')partySetup();
   else if(b.dataset.m==='room')roomSetup();
@@ -3524,21 +3654,21 @@ $('modes').addEventListener('click',e=>{const b=e.target.closest('.mode');if(!b)
 function startSolo(){if(room)leaveRoom();$('nextBtn').hidden=false;mode={type:'solo'};nextP=null;played.clear();setModeButtons();renderFilters();newRound();}
 
 /* fiesta (mismo celular) */
-let lastNames=store.get('names',['Jugador 1','Jugador 2']);
+let lastNames=store.get('names',[tr('Jugador {0}',1),tr('Jugador {0}',2)]);
 function partySetup(names){
   names=names||lastNames.slice();let rounds=mode.type==='party'?mode.rounds:5;
   const draw=()=>{
-    openModal(`<h2>Modo fiesta</h2><p>Juegan por turnos en este celular: cada uno escucha su canción y se pasan el teléfono. Gana el que suma más puntos.</p>
-    <p class="note">Puntos: 0,2 s = 5 · 0,5 s = 4 · 2 s = 3 · 15 s = 2 · 30 s = 1.</p>
-    <div class="names">${names.map((n,i)=>`<div class="nrow"><input id="pn${i}" value="${esc(n)}" maxlength="16" aria-label="Nombre del jugador ${i+1}">${names.length>2?`<button class="btn line" data-a="del" data-i="${i}" aria-label="Quitar jugador">✕</button>`:''}</div>`).join('')}</div>
-    ${names.length<6?'<button class="btn line" data-a="add">+ Agregar jugador</button>':''}
-    <div><b>Canciones por jugador</b><div class="chips" style="margin-top:8px">${[3,5,10].map(r=>`<button class="chip" data-a="rounds" data-r="${r}" aria-pressed="${r===rounds}">${r}</button>`).join('')}</div></div>
-    <div class="row"><button class="btn red" data-a="go">Empezar</button><button class="btn line" data-a="cancel">Cancelar</button></div>`,{
-      add:()=>{read();names.push('Jugador '+(names.length+1));draw()},
+    openModal(`<h2>${tr('Modo fiesta')}</h2><p>${tr('Juegan por turnos en este celular: cada uno escucha su canción y se pasan el teléfono. Gana el que suma más puntos.')}</p>
+    <p class="note">${tr('Puntos')}: 0,2 s = 5 · 0,5 s = 4 · 2 s = 3 · 15 s = 2 · 30 s = 1.</p>
+    <div class="names">${names.map((n,i)=>`<div class="nrow"><input id="pn${i}" value="${esc(n)}" maxlength="16" aria-label="${tr('Nombre del jugador {0}',i+1)}">${names.length>2?`<button class="btn line" data-a="del" data-i="${i}" aria-label="${tr('Quitar jugador')}">✕</button>`:''}</div>`).join('')}</div>
+    ${names.length<6?'<button class="btn line" data-a="add">+ '+tr('Agregar jugador')+'</button>':''}
+    <div><b>${tr('Canciones por jugador')}</b><div class="chips" style="margin-top:8px">${[3,5,10].map(r=>`<button class="chip" data-a="rounds" data-r="${r}" aria-pressed="${r===rounds}">${r}</button>`).join('')}</div></div>
+    <div class="row"><button class="btn red" data-a="go">${tr('Empezar')}</button><button class="btn line" data-a="cancel">${tr('Cancelar')}</button></div>`,{
+      add:()=>{read();names.push(tr('Jugador {0}',names.length+1));draw()},
       del:b=>{read();names.splice(+b.dataset.i,1);draw()},
       rounds:b=>{read();rounds=+b.dataset.r;draw()},
       cancel:closeModal,
-      go:()=>{read();names=names.map((n,i)=>n.trim()||('Jugador '+(i+1)));lastNames=names;store.set('names',names);
+      go:()=>{read();names=names.map((n,i)=>n.trim()||tr('Jugador {0}',i+1));lastNames=names;store.set('names',names);
         mode={type:'party',players:names.map(n=>({n,pts:0,hist:[]})),turn:0,round:1,rounds};
         closeModal();nextP=null;played.clear();setModeButtons();renderFilters();newRound();}
     },true);
@@ -3548,17 +3678,17 @@ function partySetup(names){
 }
 function handoff(){
   const p=mode.players[mode.turn];
-  openModal(`<p class="kicker">Ronda ${mode.round} de ${mode.rounds}</p><h2>Le toca a ${esc(p.n)}</h2><p>Pasale el celular. Los demás, ¡no soplen!</p>
-    <button class="btn red big" data-a="ok">¡Estoy listo!</button>`,{ok:()=>{closeModal();focusGuess()}},false);
+  openModal(`<p class="kicker">${tr('Ronda {0} de {1}',mode.round,mode.rounds)}</p><h2>${tr('Le toca a {0}',esc(p.n))}</h2><p>${tr('Pasale el celular. Los demás, ¡no soplen!')}</p>
+    <button class="btn red big" data-a="ok">${tr('¡Estoy listo!')}</button>`,{ok:()=>{closeModal();focusGuess()}},false);
 }
 function partyEnd(){
   const ps=mode.players.slice().sort((a,b)=>b.pts-a.pts);
   const top=ps[0].pts,winners=ps.filter(p=>p.pts===top).map(p=>p.n);
-  const txt='🎵 Songdle · Modo fiesta\n'+ps.map((p,i)=>`${i+1}º ${p.n}: ${p.pts} pts\n${p.hist.map(h=>sq(h.at)).join(' ')}`).join('\n');
-  openModal(`<h2>${winners.length>1?'¡Empate!':'¡Ganó '+esc(winners[0])+'!'}</h2>
-    <div class="rank">${ps.map((p,i)=>`<div><b>${i+1}º</b><span>${esc(p.n)}<small>${p.hist.filter(h=>h.win).length} de ${p.hist.length} acertadas</small></span><b>${p.pts} pts</b></div>`).join('')}</div>
+  const txt='🎵 Songdle · '+tr('Modo fiesta')+'\n'+ps.map((p,i)=>`${i+1}º ${p.n}: ${p.pts} pts\n${p.hist.map(h=>sq(h.at)).join(' ')}`).join('\n');
+  openModal(`<h2>${winners.length>1?tr('¡Empate!'):tr('¡Ganó {0}!',esc(winners[0]))}</h2>
+    <div class="rank">${ps.map((p,i)=>`<div><b>${i+1}º</b><span>${esc(p.n)}<small>${tr('{0} de {1} acertadas',p.hist.filter(h=>h.win).length,p.hist.length)}</small></span><b>${p.pts} pts</b></div>`).join('')}</div>
     <p class="share note"></p>
-    <div class="row"><button class="btn red" data-a="again">Revancha</button><button class="btn line" data-a="copy">Copiar resultados</button><button class="btn line" data-a="solo">Volver a modo solo</button></div>`,{
+    <div class="row"><button class="btn red" data-a="again">${tr('Revancha')}</button><button class="btn line" data-a="copy">${tr('Copiar resultados')}</button><button class="btn line" data-a="solo">${tr('Volver a modo solo')}</button></div>`,{
       again:()=>{mode.players.forEach(p=>{p.pts=0;p.hist=[]});mode.turn=0;mode.round=1;closeModal();newRound()},
       copy:b=>copyText(txt,b),
       solo:()=>{closeModal();startSolo()}
@@ -3578,43 +3708,43 @@ function readCode(c){const m=String(c).toUpperCase().replace(/\s/g,'').match(/^(
 function startDuel(d){
   const rnd=mulberry(d.seed),q=poolOf(d.f).slice();
   for(let i=q.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[q[i],q[j]]=[q[j],q[i]]}
-  if(q.length<d.count){$('msg').textContent='Ese duelo no tiene suficientes canciones.';return}
+  if(q.length<d.count){$('msg').textContent=tr('Ese duelo no tiene suficientes canciones.');return}
   mode={type:'duel',code:d.code,f:d.f,total:d.count,queue:q,ptr:0,done:0,pts:0,hist:[]};
   closeModal();nextP=null;setModeButtons();renderFilters();newRound();
 }
 const duelLink=code=>/^https?:/.test(location.protocol)?location.href.split('#')[0]+'#duelo-'+code:'';
 function duelSetup(pre){
   let ci=1;
-  const draw=()=>openModal(`<h2>Duelo con código</h2><p>Para jugar contra un amigo, cada uno en su celular. Con el mismo código les tocan las mismas canciones, en el mismo orden.</p>
-    <div class="box"><b>Crear un duelo</b><p class="note">Usa los filtros que tenés elegidos ahora (épocas, idioma, estilo y dificultad).</p>
-      <div class="chips">${COUNTS.map((c,i)=>`<button class="chip" data-a="cnt" data-i="${i}" aria-pressed="${i===ci}">${c} canciones</button>`).join('')}</div>
-      <button class="btn red" data-a="create">Crear código</button></div>
-    <div class="box"><b>Unirme a un duelo</b>
-      <div class="nrow2"><input id="joinCode" placeholder="Ej: 4F7KQ-1A2B" value="${esc(pre||'')}" autocomplete="off" aria-label="Código del duelo"><button class="btn" data-a="join">Jugar</button></div>
+  const draw=()=>openModal(`<h2>${tr('Duelo con código')}</h2><p>${tr('Para jugar contra un amigo, cada uno en su celular. Con el mismo código les tocan las mismas canciones, en el mismo orden.')}</p>
+    <div class="box"><b>${tr('Crear un duelo')}</b><p class="note">${tr('Usa los filtros que tenés elegidos ahora (épocas, idioma, estilo y dificultad).')}</p>
+      <div class="chips">${COUNTS.map((c,i)=>`<button class="chip" data-a="cnt" data-i="${i}" aria-pressed="${i===ci}">${tr('{0} canciones',c)}</button>`).join('')}</div>
+      <button class="btn red" data-a="create">${tr('Crear código')}</button></div>
+    <div class="box"><b>${tr('Unirme a un duelo')}</b>
+      <div class="nrow2"><input id="joinCode" placeholder="${tr('Ej:')} 4F7KQ-1A2B" value="${esc(pre||'')}" autocomplete="off" aria-label="${tr('Código del duelo')}"><button class="btn" data-a="join">${tr('Jugar')}</button></div>
       <p class="note" id="joinErr"></p></div>
-    <button class="btn line" data-a="cancel">Cancelar</button>`,{
+    <button class="btn line" data-a="cancel">${tr('Cancelar')}</button>`,{
       cnt:b=>{ci=+b.dataset.i;draw()},
       cancel:closeModal,
-      create:()=>{if(poolOf(filt).length<COUNTS[ci]){openModal('<h2>Faltan canciones</h2><p>Con los filtros actuales no alcanzan. Sumá épocas o estilos.</p><button class="btn red" data-a="back">Volver</button>',{back:draw},true);return}
+      create:()=>{if(poolOf(filt).length<COUNTS[ci]){openModal(`<h2>${tr('Faltan canciones')}</h2><p>${tr('Con los filtros actuales no alcanzan. Sumá épocas o estilos.')}</p><button class="btn red" data-a="back">${tr('Volver')}</button>`,{back:draw},true);return}
         const code=makeCode(filt,ci),link=duelLink(code);
-        const msg=`🎵 Te desafío a un Songdle: ${COUNTS[ci]} canciones.\nCódigo: ${code}${link?'\n'+link:''}`;
-        openModal(`<h2>Tu código de duelo</h2><div class="code">${code}</div>
-          <p>Mandáselo a tu amigo. Él abre Songdle, toca <b>Duelo</b> → <b>Unirme</b> y lo escribe. Cuando terminen, se pasan el resultado.</p>
-          <p class="note">Los dos tienen que usar el mismo archivo de Songdle (la misma versión).</p><p class="share note"></p>
-          <div class="row"><button class="btn red" data-a="play">Jugar ahora</button><button class="btn line" data-a="copy">Copiar invitación</button></div>`,{
+        const msg=`${tr('🎵 Te desafío a un Songdle: {0} canciones.',COUNTS[ci])}\n${tr('Código')}: ${code}${link?'\n'+link:''}`;
+        openModal(`<h2>${tr('Tu código de duelo')}</h2><div class="code">${code}</div>
+          <p>${tr('Mandáselo a tu amigo. Él abre Songdle, toca <b>Duelo</b> → <b>Unirme</b> y lo escribe. Cuando terminen, se pasan el resultado.')}</p>
+          <p class="note">${tr('Los dos tienen que usar la misma versión de Songdle.')}</p><p class="share note"></p>
+          <div class="row"><button class="btn red" data-a="play">${tr('Jugar ahora')}</button><button class="btn line" data-a="copy">${tr('Copiar invitación')}</button></div>`,{
             play:()=>startDuel(readCode(code)),copy:b=>copyText(msg,b)},true);
       },
-      join:()=>{const d=readCode($('joinCode').value);if(!d){$('joinErr').textContent='Ese código no es válido. Revisalo.';return}startDuel(d)}
+      join:()=>{const d=readCode($('joinCode').value);if(!d){$('joinErr').textContent=tr('Ese código no es válido. Revisalo.');return}startDuel(d)}
     },true);
   draw();
 }
 function duelEnd(){
   const m=mode,link=duelLink(m.code);
-  const txt=`🎵 Songdle · Duelo ${m.code}\n${m.pts} puntos · ${m.hist.filter(h=>h.win).length}/${m.total} acertadas\n${m.hist.map(h=>sq(h.at)).join('\n')}${link?'\n'+link:''}`;
-  openModal(`<h2>${m.pts} puntos</h2><p>Acertaste ${m.hist.filter(h=>h.win).length} de ${m.total} en el duelo <b>${m.code}</b>. Mandale el resultado a tu amigo para comparar.</p>
+  const txt=`🎵 Songdle · ${tr('Duelo')} ${m.code}\n${tr('{0} puntos',m.pts)} · ${tr('{0}/{1} acertadas',m.hist.filter(h=>h.win).length,m.total)}\n${m.hist.map(h=>sq(h.at)).join('\n')}${link?'\n'+link:''}`;
+  openModal(`<h2>${tr('{0} puntos',m.pts)}</h2><p>${tr('Acertaste {0} de {1} en el duelo <b>{2}</b>. Mandale el resultado a tu amigo para comparar.',m.hist.filter(h=>h.win).length,m.total,m.code)}</p>
     <div class="rank">${m.hist.map((h,i)=>`<div><b>${i+1}</b><span>${esc(h.t)}<small>${esc(h.a)}</small></span><b>${h.pts}</b></div>`).join('')}</div>
     <p class="share note"></p>
-    <div class="row"><button class="btn red" data-a="copy">Copiar resultado</button><button class="btn line" data-a="new">Otro duelo</button><button class="btn line" data-a="solo">Modo solo</button></div>`,{
+    <div class="row"><button class="btn red" data-a="copy">${tr('Copiar resultado')}</button><button class="btn line" data-a="new">${tr('Otro duelo')}</button><button class="btn line" data-a="solo">${tr('Modo solo')}</button></div>`,{
       copy:b=>copyText(txt,b),new:()=>duelSetup(),solo:()=>{closeModal();startSolo()}},false);
 }
 
@@ -3623,7 +3753,7 @@ function duelEnd(){
 const ROOM_PREFIX='songdle-sala-v1-';
 const CODE_CH='ABCDEFGHJKMNPQRSTUVWXYZ23456789';
 const newRoomCode=()=>Array.from({length:5},()=>CODE_CH[Math.floor(Math.random()*CODE_CH.length)]).join('');
-const cleanName=n=>String(n||'').replace(/\s+/g,' ').trim().slice(0,16)||'Jugador';
+const cleanName=n=>String(n||'').replace(/\s+/g,' ').trim().slice(0,16)||tr('Jugador');
 let room=null;
 function loadPeer(){
   if(window.Peer)return Promise.resolve();
@@ -3633,25 +3763,25 @@ function loadPeer(){
 }
 function roomSetup(pre){
   const nm=store.get('rname','');
-  openModal(`<h2>Sala online</h2><p>Jugá en vivo contra amigos, cada uno en su PC o celular. Suena la misma canción para todos al mismo tiempo y el marcador se ve en vivo.</p>
-    <label><b>Tu nombre</b><input id="rName" value="${esc(nm)}" maxlength="16" placeholder="Ej: Fernando" style="margin-top:6px"></label>
-    <div class="box"><b>Crear una sala</b><p class="note">Te doy un código para pasarle a tus amigos. Se usan tus filtros de abajo.</p>
-      <button class="btn red" data-a="create">Crear sala</button></div>
-    <div class="box"><b>Entrar a una sala</b>
-      <div class="nrow2"><input id="rCode" placeholder="Código, ej: K7QPM" maxlength="5" value="${esc(pre||'')}" autocomplete="off" style="text-transform:uppercase" aria-label="Código de la sala"><button class="btn" data-a="join">Entrar</button></div>
+  openModal(`<h2>${tr('Sala online')}</h2><p>${tr('Jugá en vivo contra amigos, cada uno en su PC o celular. Suena la misma canción para todos al mismo tiempo y el marcador se ve en vivo.')}</p>
+    <label><b>${tr('Tu nombre')}</b><input id="rName" value="${esc(nm)}" maxlength="16" placeholder="${tr('Ej:')} Fernando" style="margin-top:6px"></label>
+    <div class="box"><b>${tr('Crear una sala')}</b><p class="note">${tr('Te doy un código para pasarle a tus amigos. Se usan tus filtros de abajo.')}</p>
+      <button class="btn red" data-a="create">${tr('Crear sala')}</button></div>
+    <div class="box"><b>${tr('Entrar a una sala')}</b>
+      <div class="nrow2"><input id="rCode" placeholder="${tr('Código, ej:')} K7QPM" maxlength="5" value="${esc(pre||'')}" autocomplete="off" style="text-transform:uppercase" aria-label="${tr('Código de la sala')}"><button class="btn" data-a="join">${tr('Entrar')}</button></div>
       <p class="note" id="rErr"></p></div>
-    <p class="note">Hace falta internet. Los dos tienen que usar la misma versión de este archivo.</p>
-    <button class="btn line" data-a="cancel">Cancelar</button>`,{
+    <p class="note">${tr('Hace falta internet. Todos tienen que usar la misma versión de Songdle.')}</p>
+    <button class="btn line" data-a="cancel">${tr('Cancelar')}</button>`,{
     cancel:closeModal,
     create:()=>{const n=cleanName($('rName').value);store.set('rname',n);createRoom(n)},
     join:()=>{const n=cleanName($('rName').value);const c=$('rCode').value.toUpperCase().replace(/[^A-Z0-9]/g,'');
-      if(c.length!==5){$('rErr').textContent='El código tiene 5 letras o números.';return}store.set('rname',n);joinRoom(c,n)}
+      if(c.length!==5){$('rErr').textContent=tr('El código tiene 5 letras o números.');return}store.set('rname',n);joinRoom(c,n)}
   },true);
 }
-function roomWait(t){openModal(`<h2>${esc(t)}</h2><p class="note">Un momento…</p>`,{},false)}
+function roomWait(t){openModal(`<h2>${esc(t)}</h2><p class="note">${tr('Un momento…')}</p>`,{},false)}
 function roomError(msg){
   const r=room;room=null;chatDisable();if(r){r.phase='left';clearTimeout(r.timer);clearInterval(r.tick);try{r.peer.destroy()}catch(e){}}
-  openModal(`<h2>Ups</h2><p>${esc(msg)}</p><button class="btn red" data-a="ok">Volver</button>`,{ok:()=>{closeModal();startSolo()}},false);
+  openModal(`<h2>${tr('Ups')}</h2><p>${esc(msg)}</p><button class="btn red" data-a="ok">${tr('Volver')}</button>`,{ok:()=>{closeModal();startSolo()}},false);
 }
 function leaveRoom(){
   if(room){room.phase='left';clearTimeout(room.timer);clearInterval(room.tick);clearTimeout(room.joinT);try{room.peer.destroy()}catch(e){}room=null}
@@ -3660,16 +3790,16 @@ function leaveRoom(){
 function enterRoomMode(){
   stopAudio();nextP=null;roundId++;cur=null;over=false;stage=0;attempts=[];
   mode={type:'room'};setModeButtons();renderFilters();
-  $('res').classList.remove('on');$('lab').textContent='?';$('title').textContent='Sala '+room.code;
-  $('msg').textContent='';$('playBtn').disabled=true;renderSteps();$('ml').textContent='Esperando que empiece la partida…';
-  chatEnable();if(room.role==='host')onChat({kind:'sys',text:'Sala creada. Pasale el código '+room.code+' a tus amigos.'});
+  $('res').classList.remove('on');$('lab').textContent='?';$('title').textContent=tr('Sala {0}',room.code);
+  $('msg').textContent='';$('playBtn').disabled=true;renderSteps();$('ml').textContent=tr('Esperando que empiece la partida…');
+  chatEnable();if(room.role==='host')onChat({kind:'sys',text:tr('Sala creada. Pasale el código {0} a tus amigos.',room.code)});
   clearInterval(room.tick);room.tick=setInterval(()=>{if(room&&room.view&&room.view.phase==='playing')renderScore()},500);
 }
 async function createRoom(name){
-  roomWait('Creando sala…');
-  try{await loadPeer()}catch(e){roomError('No pude cargar el sistema de salas. Revisá la conexión a internet.');return}
+  roomWait(tr('Creando sala…'));
+  try{await loadPeer()}catch(e){roomError(tr('No pude cargar el sistema de salas. Revisá la conexión a internet.'));return}
   const code=newRoomCode();let peer;
-  try{peer=new Peer(ROOM_PREFIX+code.toLowerCase(),{debug:0})}catch(e){roomError('Este navegador no permite salas online.');return}
+  try{peer=new Peer(ROOM_PREFIX+code.toLowerCase(),{debug:0})}catch(e){roomError(tr('Este navegador no permite salas online.'));return}
   const rr=store.get('roomrules',{});
   room={role:'host',peer,code,conns:new Map(),players:{},phase:'lobby',total:rr.total||10,limit:rr.limit||90,stagePts:rr.stagePts||'on',speed:rr.speed||'first',idx:-1,myId:'host',view:null};
   room.players.host={id:'host',name,pts:0,wins:0,ms:0,bon:0,cur:null,on:true};
@@ -3677,27 +3807,27 @@ async function createRoom(name){
   peer.on('connection',conn=>{
     conn.on('data',d=>{if(room&&room.peer===peer)hostRecv(conn,d)});
     conn.on('close',()=>{if(!room||room.peer!==peer)return;const p=room.players[conn.peer];room.conns.delete(conn.peer);
-      if(p){p.on=false;hostSys(p.name+' salió de la sala');if(room.phase==='lobby')delete room.players[conn.peer];hostState();checkRoundDone()}});
+      if(p){p.on=false;hostSys(tr('{0} salió de la sala',p.name));if(room.phase==='lobby')delete room.players[conn.peer];hostState();checkRoundDone()}});
   });
   peer.on('error',e=>{if(!room||room.peer!==peer)return;
     if(e.type==='unavailable-id'){try{peer.destroy()}catch(x){}room=null;createRoom(name);return}
     if(e.type==='peer-unavailable')return;
-    roomError('Se perdió la conexión de la sala ('+e.type+').')});
+    roomError(tr('Se perdió la conexión de la sala ({0}).',e.type))});
 }
 function joinRoom(code,name){
-  roomWait('Entrando a la sala '+code+'…');
+  roomWait(tr('Entrando a la sala {0}…',code));
   loadPeer().then(()=>{
-    let peer;try{peer=new Peer({debug:0})}catch(e){roomError('Este navegador no permite salas online.');return}
+    let peer;try{peer=new Peer({debug:0})}catch(e){roomError(tr('Este navegador no permite salas online.'));return}
     room={role:'guest',peer,code,phase:'lobby',myId:null,view:null,name};
-    room.joinT=setTimeout(()=>{if(room&&room.peer===peer&&!room.myId)roomError('No pude entrar a la sala '+code+'. Revisá el código o que el anfitrión siga conectado.')},15000);
+    room.joinT=setTimeout(()=>{if(room&&room.peer===peer&&!room.myId)roomError(tr('No pude entrar a la sala {0}. Revisá el código o que el anfitrión siga conectado.',code))},15000);
     peer.on('open',()=>{const conn=peer.connect(ROOM_PREFIX+code.toLowerCase(),{reliable:true});room.conn=conn;
       conn.on('open',()=>conn.send({t:'hello',name,bank:BANK.length}));
       conn.on('data',d=>{if(room&&room.peer===peer)guestRecv(d)});
-      conn.on('close',()=>{if(room&&room.peer===peer&&room.phase!=='left')roomError('Se cortó la conexión con el anfitrión de la sala.')});
+      conn.on('close',()=>{if(room&&room.peer===peer&&room.phase!=='left')roomError(tr('Se cortó la conexión con el anfitrión de la sala.'))});
     });
     peer.on('error',e=>{if(!room||room.peer!==peer)return;
-      roomError(e.type==='peer-unavailable'?'No encontré la sala '+code+'. Revisá el código.':'Error de conexión ('+e.type+').')});
-  },()=>roomError('No pude cargar el sistema de salas. Revisá la conexión a internet.'));
+      roomError(e.type==='peer-unavailable'?tr('No encontré la sala {0}. Revisá el código.',code):tr('Error de conexión ({0}).',e.type))});
+  },()=>roomError(tr('No pude cargar el sistema de salas. Revisá la conexión a internet.')));
 }
 
 /* anfitrión */
@@ -3713,11 +3843,11 @@ function hostState(){
 function hostRecv(conn,d){
   if(!d||typeof d!=='object')return;
   if(d.t==='hello'){
-    if(d.bank!==BANK.length){try{conn.send({t:'error',msg:'Tenés una versión distinta del juego que el anfitrión. Usen el mismo archivo.'})}catch(e){}setTimeout(()=>conn.close(),500);return}
-    if(Object.values(room.players).filter(p=>p.on).length>=8){try{conn.send({t:'error',msg:'La sala está llena (máximo 8).'})}catch(e){}setTimeout(()=>conn.close(),500);return}
+    if(d.bank!==BANK.length){try{conn.send({t:'error',msg:tr('Tenés una versión distinta del juego que el anfitrión. Usen el mismo archivo.')})}catch(e){}setTimeout(()=>conn.close(),500);return}
+    if(Object.values(room.players).filter(p=>p.on).length>=8){try{conn.send({t:'error',msg:tr('La sala está llena (máximo 8).')})}catch(e){}setTimeout(()=>conn.close(),500);return}
     room.conns.set(conn.peer,conn);
     room.players[conn.peer]={id:conn.peer,name:cleanName(d.name),pts:0,wins:0,ms:0,bon:0,on:true,cur:room.phase==='playing'?{at:[],done:true,win:false}:null};
-    conn.send({t:'welcome',id:conn.peer,code:room.code});hostState();hostSys(cleanName(d.name)+' entró a la sala');return}
+    conn.send({t:'welcome',id:conn.peer,code:room.code});hostState();hostSys(tr('{0} entró a la sala',cleanName(d.name)));return}
   if(d.t==='chat'){hostChat(conn.peer,d);return}
   if(d.t==='progress')applyProgress(conn.peer,d);
 }
@@ -3743,7 +3873,7 @@ async function hostNext(){
   room.idx++;room.phase='loading';room.deadline=0;hostState();bcast({t:'loading'});roomLoading();
   const r=room;let got;
   try{got=await (r.nextP||prepare())}catch(e){if(room!==r)return;r.nextP=null;r.idx--;r.phase='between';hostState();
-    $('msg').innerHTML='No pude traer la canción. Revisá internet y tocá <button class="btn yel" id="retry">Reintentar</button>';$('retry').onclick=hostNext;$('nextBtn').hidden=true;return}
+    $('msg').innerHTML=tr('No pude traer la canción. Revisá internet y tocá')+' <button class="btn yel" id="retry">'+tr('Reintentar')+'</button>';$('retry').onclick=hostNext;$('nextBtn').hidden=true;return}
   if(room!==r)return;
   r.nextP=r.idx+1<r.total?prepare():null;if(r.nextP)r.nextP.catch(()=>{r.nextP=null});
   Object.values(r.players).forEach(p=>{p.cur=p.on?{at:[],done:false,win:false}:{at:[],done:true,win:false}});
@@ -3766,7 +3896,7 @@ function hostEndRound(){
 function guestRecv(d){
   if(!d||typeof d!=='object')return;
   if(d.t==='welcome'){clearTimeout(room.joinT);room.myId=d.id;enterRoomMode();return}
-  if(d.t==='error'){roomError(String(d.msg||'La sala rechazó la conexión.'));return}
+  if(d.t==='error'){roomError(String(d.msg||tr('La sala rechazó la conexión.')));return}
   if(d.t==='state'){onState(d);return}
   if(d.t==='loading'){roomLoading();return}
   if(d.t==='round'){startRoomRound(d);return}
@@ -3782,20 +3912,20 @@ function onState(m){
   if(m.phase==='lobby')roomLobby();
 }
 function saveRules(){store.set('roomrules',{total:room.total,limit:room.limit,stagePts:room.stagePts,speed:room.speed})}
-function cfgRow(label,arr,isOn,act){return `<div class="crow"><b>${label}</b><div class="chips">${arr.map(([k,l])=>`<button class="chip sm" data-a="${act}" data-v="${k}" data-c="${k}" aria-pressed="${isOn(k)}">${l}</button>`).join('')}</div></div>`}
+function cfgRow(label,arr,isOn,act){return `<div class="crow"><b>${tr(label)}</b><div class="chips">${arr.map(([k,l])=>`<button class="chip sm" data-a="${act}" data-v="${k}" data-c="${k}" aria-pressed="${isOn(k)}">${tr(l)}</button>`).join('')}</div></div>`}
 function setF(fn){const st=$('mbox').scrollTop;fn();store.set('filters3',filt);renderFilters();room.nextP=null;hostState();$('mbox').scrollTop=st}
-function cfgSummary(){const f=filt,lab=(arr,ks)=>arr.filter(x=>ks.includes(x[0])).map(x=>x[1]).join(', ');
-  const sp={off:'sin bonus por velocidad',first:'+2 al más rápido',order:'+3/+2/+1 a los 3 más rápidos'}[room.speed];
-  return `${room.total} canciones · ${room.limit} s por canción · Puntos ${room.stagePts==='off'?'fijos (3 por acierto)':'según la etapa'} · Velocidad: ${sp} · Épocas: ${f.dec.length===DEC.length?'todas':lab(DEC,f.dec)} · Idioma: ${LANGS.find(l=>l[0]===f.lang)[1]} · Estilo: ${f.gen.length===GEN.length?'todos':lab(GEN,f.gen)} · Dificultad: ${DIFF.find(d=>d[0]===f.diff)[1]} · Listas: ${lab(SRCS,f.src)} (${pool().length} canciones)`}
+function cfgSummary(){const f=filt,lab=(arr,ks)=>arr.filter(x=>ks.includes(x[0])).map(x=>tr(x[1])).join(', ');
+  const sp=tr({off:'sin bonus por velocidad',first:'+2 al más rápido',order:'+3/+2/+1 a los 3 más rápidos'}[room.speed]);
+  return `${tr('{0} canciones',room.total)} · ${tr('{0} s por canción',room.limit)} · ${tr('Puntos')} ${tr(room.stagePts==='off'?'fijos (3 por acierto)':'según la etapa')} · ${tr('Velocidad')}: ${sp} · ${tr('Épocas')}: ${f.dec.length===DEC.length?tr('todas'):lab(DEC,f.dec)} · ${tr('Idioma')}: ${tr(LANGS.find(l=>l[0]===f.lang)[1])} · ${tr('Estilo')}: ${f.gen.length===GEN.length?tr('todos'):lab(GEN,f.gen)} · ${tr('Dificultad')}: ${tr(DIFF.find(d=>d[0]===f.diff)[1])} · ${tr('Listas')}: ${lab(SRCS,f.src)} (${tr('{0} canciones',pool().length)})`}
 function roomLobby(){
   if(!room)return;const host=room.role==='host',v=room.view;if(!v)return;
   const ps=v.players.filter(p=>p.on),n=pool().length;
-  const invite=`🎵 ¡Vení a jugar Songdle conmigo! Abrí el juego en la PC → Sala online → Entrar con el código: ${room.code}`;
-  openModal(`<p class="kicker">Sala online</p><h2>${host?'Tu sala está lista':'Estás en la sala'}</h2>
+  const invite=tr('🎵 ¡Vení a jugar Songdle conmigo! Entrá a Sala online → Entrar a una sala con el código: {0}',room.code)+(/^https?:/.test(location.protocol)?'\n'+location.href.split('#')[0]+'#sala-'+room.code:'');
+  openModal(`<p class="kicker">${tr('Sala online')}</p><h2>${tr(host?'Tu sala está lista':'Estás en la sala')}</h2>
     <div class="code">${esc(room.code)}</div>
-    <p>${host?'Pasale este código a tus amigos. Cuando estén todos, tocá <b>Empezar</b>.':'Esperando que el anfitrión empiece la partida…'}</p>
-    <div class="rank lobby">${ps.map(p=>`<div><b>${p.id==='host'?'★':'•'}</b><span>${esc(p.name)}${p.id===room.myId?' <small>(vos)</small>':''}${p.id==='host'?'<small>anfitrión</small>':''}</span><b></b></div>`).join('')}</div>
-    ${host?`<div class="cfg"><h3>Configurá la partida</h3>
+    <p>${tr(host?'Pasale este código a tus amigos. Cuando estén todos, tocá <b>Empezar</b>.':'Esperando que el anfitrión empiece la partida…')}</p>
+    <div class="rank lobby">${ps.map(p=>`<div><b>${p.id==='host'?'★':'•'}</b><span>${esc(p.name)}${p.id===room.myId?' <small>('+tr('vos')+')</small>':''}${p.id==='host'?'<small>'+tr('anfitrión')+'</small>':''}</span><b></b></div>`).join('')}</div>
+    ${host?`<div class="cfg"><h3>${tr('Configurá la partida')}</h3>
       ${cfgRow('Canciones',COUNTS.map(c=>[c,String(c)]),c=>c===room.total,'cnt')}
       ${cfgRow('Tiempo por canción',[60,90,120].map(c=>[c,c+' s']),c=>c===room.limit,'lim')}
       ${cfgRow('Puntos según la etapa',[['on','Sí: 0,2 s = 5 · 0,5 s = 4 · 2 s = 3 · 15 s = 2 · 30 s = 1'],['off','No: todo acierto vale 3']],k=>k===room.stagePts,'stg')}
@@ -3805,10 +3935,10 @@ function roomLobby(){
       ${cfgRow('Estilo',GEN,k=>filt.gen.includes(k),'fgen')}
       ${cfgRow('Dificultad',DIFF,k=>filt.diff===k,'fdiff')}
       ${cfgRow('Listas',SRCS,k=>filt.src.includes(k),'fsrc')}
-      <p class="note">${n} canciones disponibles con esta configuración.${n<room.total?' Son menos que las canciones de la partida: sumá épocas, estilos o listas.':''}</p></div>`
-    :`<div class="cfg"><h3>Configuración de la partida</h3><p class="note">${esc(v.cfg||'')}</p></div>`}
+      <p class="note">${tr('{0} canciones disponibles con esta configuración.',n)}${n<room.total?' '+tr('Son menos que las canciones de la partida: sumá épocas, estilos o listas.'):''}</p></div>`
+    :`<div class="cfg"><h3>${tr('Configuración de la partida')}</h3><p class="note">${esc(v.cfg||'')}</p></div>`}
     <p class="share note"></p>
-    <div class="row">${host?`<button class="btn red" data-a="start" ${ps.length<2||n<room.total?'disabled':''}>${ps.length<2?'Esperando jugadores…':'Empezar'}</button><button class="btn line" data-a="copy">Copiar invitación</button>`:''}<button class="btn line" data-a="leave">Salir</button></div>`,{
+    <div class="row">${host?`<button class="btn red" data-a="start" ${ps.length<2||n<room.total?'disabled':''}>${tr(ps.length<2?'Esperando jugadores…':'Empezar')}</button><button class="btn line" data-a="copy">${tr('Copiar invitación')}</button>`:''}<button class="btn line" data-a="leave">${tr('Salir')}</button></div>`,{
     cnt:b=>{room.total=+b.dataset.c;saveRules();hostState()},
     lim:b=>{room.limit=+b.dataset.c;saveRules();hostState()},
     stg:b=>{room.stagePts=b.dataset.v;saveRules();hostState()},
@@ -3827,17 +3957,17 @@ function roomLoading(){
   closeModal();
   stopAudio();roundId++;cur=null;over=false;stage=0;attempts=[];picked=null;
   $('res').classList.remove('on');$('lab').textContent='?';$('nextBtn').hidden=false;
-  $('title').textContent='Cargando la próxima canción…';$('msg').textContent='';$('fill').style.width='0';$('playBtn').disabled=true;$('guess').value='';
-  renderSteps();$('ml').textContent='Preparando el fragmento para todos…';
+  $('title').textContent=tr('Cargando la próxima canción…');$('msg').textContent='';$('fill').style.width='0';$('playBtn').disabled=true;$('guess').value='';
+  renderSteps();$('ml').textContent=tr('Preparando el fragmento para todos…');
 }
 async function startRoomRound(m,audio){
   const my=++roundId;closeModal();stopAudio();over=false;stage=0;attempts=[];picked=null;cur=null;
   room.curIdx=m.idx;room.sent='';room.t0=0;room.localDeadline=Date.now()+m.limit*1000+1500;
   const song=BANK[m.id];
-  if(!song){roomError('Tenés una versión distinta del juego que el anfitrión. Usen el mismo archivo.');return}
+  if(!song){roomError(tr('Tenés una versión distinta del juego que el anfitrión. Usen el mismo archivo.'));return}
   $('res').classList.remove('on');$('lab').textContent='?';$('nextBtn').hidden=false;
-  $('title').textContent='Canción '+(m.idx+1)+' de '+m.total;$('guess').value='';$('msg').textContent='';$('fill').style.width='0';$('playBtn').disabled=true;
-  renderSteps();$('ml').textContent='Cargando el fragmento…';
+  $('title').textContent=tr('Canción {0} de {1}',m.idx+1,m.total);$('guess').value='';$('msg').textContent='';$('fill').style.width='0';$('playBtn').disabled=true;
+  renderSteps();$('ml').textContent=tr('Cargando el fragmento…');
   const info=Object.assign({},m.info);
   info.audio=audio||await loadAudio(info.url);
   if(my!==roundId)return;
@@ -3853,34 +3983,34 @@ function roomProgress(){
 }
 function onRoundEnd(){
   if(!room)return;setTimeout(renderChat,0);
-  if(cur&&!over){$('msg').textContent='';finish(false);$('title').textContent='¡Se terminó el tiempo! Era esta';}
+  if(cur&&!over){$('msg').textContent='';finish(false);$('title').textContent=tr('¡Se terminó el tiempo! Era esta');}
   const v=room.view,last=v&&v.idx+1>=v.total;
   const sum=v?rankSort(v.players.filter(p=>p.on&&p.cur)).map(p=>p.name+' '+(p.cur.win?'+'+p.cur.base+(p.cur.bonus?' ⚡+'+p.cur.bonus:''):'+0')).join(' · '):'';
-  if(room.role==='host'){$('nextBtn').hidden=false;$('nextBtn').textContent=last?'Ver resultados':'Siguiente canción (para todos)';$('msg').textContent='Esta ronda: '+sum}
-  else{$('nextBtn').hidden=true;$('msg').textContent='Esta ronda: '+sum+(last?' — esperá los resultados…':' — esperando al anfitrión…')}
+  if(room.role==='host'){$('nextBtn').hidden=false;$('nextBtn').textContent=last?tr('Ver resultados'):tr('Siguiente canción (para todos)');$('msg').textContent=tr('Esta ronda: {0}',sum)}
+  else{$('nextBtn').hidden=true;$('msg').textContent=tr('Esta ronda: {0}',sum)+tr(last?' — esperá los resultados…':' — esperando al anfitrión…')}
 }
 const rankSort=ps=>ps.slice().sort((a,b)=>b.pts-a.pts||b.wins-a.wins||a.ms-b.ms);
 function showRoomEnd(){
   if(!room||!room.view)return;stopAudio();
   const v=room.view,ps=rankSort(v.players.filter(p=>p.on||p.pts>0)),host=room.role==='host';
   const tie=ps.length>1&&ps[0].pts===ps[1].pts&&ps[0].wins===ps[1].wins;
-  const txt='🎵 Songdle · Sala '+room.code+'\n'+ps.map((p,i)=>`${i+1}º ${p.name}: ${p.pts} pts (${p.wins}/${v.total} acertadas)`).join('\n');
-  openModal(`<p class="kicker">Sala ${esc(room.code)} · ${v.total} canciones</p><h2>${tie?'¡Empate!':'¡Ganó '+esc(ps[0]?ps[0].name:'')+'!'}</h2>
-    <div class="rank">${ps.map((p,i)=>`<div><b>${i+1}º</b><span>${esc(p.name)}${p.id===room.myId?' <small>(vos)</small>':''}<small>${p.wins} de ${v.total} acertadas${p.wins?' · '+Math.round(p.ms/p.wins/100)/10+' s promedio':''}${p.bon?' · ⚡ +'+p.bon+' por velocidad':''}</small></span><b>${p.pts} pts</b></div>`).join('')}</div>
-    <p class="note">Desempate: más canciones acertadas y después el menor tiempo promedio.</p><p class="share note"></p>
-    <div class="row">${host?'<button class="btn red" data-a="again">Revancha</button>':''}<button class="btn line" data-a="copy">Copiar resultados</button><button class="btn line" data-a="leave">Salir de la sala</button></div>
-    ${host?'':'<p class="note">Si el anfitrión arma la revancha, entrás solo.</p>'}`,{
+  const txt='🎵 Songdle · '+tr('Sala {0}',room.code)+'\n'+ps.map((p,i)=>`${i+1}º ${p.name}: ${p.pts} pts (${tr('{0}/{1} acertadas',p.wins,v.total)})`).join('\n');
+  openModal(`<p class="kicker">${tr('Sala {0}',esc(room.code))} · ${tr('{0} canciones',v.total)}</p><h2>${tie?tr('¡Empate!'):tr('¡Ganó {0}!',esc(ps[0]?ps[0].name:''))}</h2>
+    <div class="rank">${ps.map((p,i)=>`<div><b>${i+1}º</b><span>${esc(p.name)}${p.id===room.myId?' <small>('+tr('vos')+')</small>':''}<small>${tr('{0} de {1} acertadas',p.wins,v.total)}${p.wins?' · '+tr('{0} s promedio',Math.round(p.ms/p.wins/100)/10):''}${p.bon?' · ⚡ '+tr('+{0} por velocidad',p.bon):''}</small></span><b>${p.pts} pts</b></div>`).join('')}</div>
+    <p class="note">${tr('Desempate: más canciones acertadas y después el menor tiempo promedio.')}</p><p class="share note"></p>
+    <div class="row">${host?'<button class="btn red" data-a="again">'+tr('Revancha')+'</button>':''}<button class="btn line" data-a="copy">${tr('Copiar resultados')}</button><button class="btn line" data-a="leave">${tr('Salir de la sala')}</button></div>
+    ${host?'':'<p class="note">'+tr('Si el anfitrión arma la revancha, entrás solo.')+'</p>'}`,{
     again:()=>{room.phase='lobby';room.idx=-1;Object.values(room.players).forEach(p=>{p.pts=0;p.wins=0;p.ms=0;p.bon=0;p.cur=null});hostState()},
     copy:b=>copyText(txt,b),
     leave:()=>{closeModal();leaveRoom();startSolo()}
   },false);
 }
 function roomScoreHTML(){
-  const v=room&&room.view;if(!v)return `<span class="pl on">Sala ${esc(room?room.code:'')}</span>`;
+  const v=room&&room.view;if(!v)return `<span class="pl on">${tr('Sala {0}',esc(room?room.code:''))}</span>`;
   const left=v.phase==='playing'&&room.localDeadline?Math.max(0,Math.ceil((room.localDeadline-Date.now()-1500)/1000)):null;
-  const st=p=>{const c=p.cur;if(!p.on)return '<i>desconectado</i>';if(!c||v.phase==='lobby')return '';
+  const st=p=>{const c=p.cur;if(!p.on)return '<i>'+tr('desconectado')+'</i>';if(!c||v.phase==='lobby')return '';
     if(c.done)return c.win?'<i class="ok">✓ '+LBL[Math.min(4,c.n-1)]+(c.bonus?' ⚡+'+c.bonus:'')+'</i>':'<i class="ko">✕</i>';return '<i>🎧 '+LBL[Math.min(4,c.n)]+'</i>'};
-  return `<span class="pl on">Sala ${esc(room.code)}</span>`+(v.phase!=='lobby'?`<span class="rn">Canción ${Math.max(1,v.idx+1)}/${v.total}${left!=null?' · ⏱ '+left+' s':''}</span>`:'')
+  return `<span class="pl on">${tr('Sala {0}',esc(room.code))}</span>`+(v.phase!=='lobby'?`<span class="rn">${tr('Canción')} ${Math.max(1,v.idx+1)}/${v.total}${left!=null?' · ⏱ '+left+' s':''}</span>`:'')
     +rankSort(v.players).map(p=>`<span class="pl rp${p.id===room.myId?' me':''}">${esc(p.name)} <b>${p.pts}</b>${st(p)}</span>`).join('');
 }
 
@@ -3899,14 +4029,14 @@ function chatLayout(){
   document.body.classList.toggle('chatdock',show&&chat.open&&wide());
   document.body.classList.toggle('inroom',show);
   $('chatBadge').hidden=!chat.unread;$('chatBadge').textContent=chat.unread>99?'99+':chat.unread;
-  $('chatFab').setAttribute('aria-label',chat.unread?`Abrir chat (${chat.unread} mensajes nuevos)`:'Abrir chat');
+  $('chatFab').setAttribute('aria-label',chat.unread?tr('Abrir chat ({0} mensajes nuevos)',chat.unread):tr('Abrir chat'));
 }
 function chatOpen(v){chat.open=v;if(v)chat.unread=0;chatLayout();if(v){renderChat(true);if(wide())$('chatIn').focus({preventScroll:true})}}
 $('chatFab').onclick=()=>chatOpen(true);
 $('chatClose').onclick=()=>chatOpen(false);
 $('chatBack').onclick=()=>chatOpen(false);
 addEventListener('resize',()=>{if(chat.on)chatLayout()});
-$('chatReact').innerHTML=REACTS.map(e=>`<button type="button" data-e="${e}" aria-label="Reaccionar ${e}">${e}</button>`).join('');
+$('chatReact').innerHTML=REACTS.map(e=>`<button type="button" data-e="${e}" aria-label="${tr('Reaccionar')} ${e}">${e}</button>`).join('');
 $('chatReact').addEventListener('click',e=>{const b=e.target.closest('[data-e]');if(b)sendChat(b.dataset.e,'emo')});
 $('chatForm').addEventListener('submit',e=>{e.preventDefault();const t=$('chatIn').value.trim();if(!t)return;if(sendChat(t,'txt'))$('chatIn').value=''});
 function sendChat(text,kind){
@@ -3942,10 +4072,10 @@ function renderChat(force){
   log.innerHTML=chat.msgs.length?chat.msgs.map(m=>{
     if(m.kind==='sys')return `<p class="msg sys">${esc(m.text)}</p>`;
     const me=m.from===room.myId,h=hiddenMsg(m);
-    return `<p class="msg${me?' me':''}${m.kind==='emo'?' emo':''}${h?' hid':''}">${me||m.kind==='emo'?'':`<b>${esc(m.name)}</b>`}${m.kind==='emo'&&!me?`<small>${esc(m.name)}</small>`:''}${h?'🙈 Mensaje oculto: menciona la canción. Lo ves cuando termines la ronda.':esc(m.text)}</p>`;
-  }).join(''):'<p class="msg sys">Todavía no hay mensajes. ¡Saludá!</p>';
+    return `<p class="msg${me?' me':''}${m.kind==='emo'?' emo':''}${h?' hid':''}">${me||m.kind==='emo'?'':`<b>${esc(m.name)}</b>`}${m.kind==='emo'&&!me?`<small>${esc(m.name)}</small>`:''}${h?tr('🙈 Mensaje oculto: menciona la canción. Lo ves cuando termines la ronda.'):esc(m.text)}</p>`;
+  }).join(''):'<p class="msg sys">'+tr('Todavía no hay mensajes. ¡Saludá!')+'</p>';
   if(near)log.scrollTop=log.scrollHeight;
-  const n=room&&room.view?room.view.players.filter(p=>p.on).length:1;$('chatWho').textContent=n+(n===1?' jugador':' jugadores');
+  const n=room&&room.view?room.view.players.filter(p=>p.on).length:1;$('chatWho').textContent=tr(n===1?'{0} jugador':'{0} jugadores',n);
 }
 function floatEmoji(e,name){
   if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
@@ -3959,9 +4089,9 @@ let cur=null,nextP=null,stage=0,over=false,attempts=[],picked=null;
 function renderScore(){
   const el=$('score');
   if(mode.type==='party'){el.hidden=false;
-    el.innerHTML=`<span class="rn">Ronda ${mode.round}/${mode.rounds}</span>`+mode.players.map((p,i)=>`<span class="pl${i===mode.turn?' on':''}">${esc(p.n)} <b>${p.pts}</b></span>`).join('');}
+    el.innerHTML=`<span class="rn">${tr('Ronda')} ${mode.round}/${mode.rounds}</span>`+mode.players.map((p,i)=>`<span class="pl${i===mode.turn?' on':''}">${esc(p.n)} <b>${p.pts}</b></span>`).join('');}
   else if(mode.type==='duel'){el.hidden=false;
-    el.innerHTML=`<span class="pl on">Duelo ${esc(mode.code)}</span><span class="rn">Canción ${Math.min(mode.done+(over?0:1),mode.total)}/${mode.total}</span><span class="pl">${mode.pts} pts</span>`;}
+    el.innerHTML=`<span class="pl on">${tr('Duelo')} ${esc(mode.code)}</span><span class="rn">${tr('Canción')} ${Math.min(mode.done+(over?0:1),mode.total)}/${mode.total}</span><span class="pl">${mode.pts} pts</span>`;}
   else if(mode.type==='room'){el.hidden=false;el.innerHTML=roomScoreHTML();}
   else{el.hidden=true;el.innerHTML='';}
 }
@@ -3969,29 +4099,30 @@ function renderSteps(){
   const TAG={win:'¡acierto!',skip:'saltada',bad:'error',part:'casi'};
   $('steps').innerHTML=LBL.map((l,i)=>{let c='';const a=attempts[i];
     if(a)c=a.k;else if(i===stage&&!over)c='now';
-    return `<div class="st ${c}">${l}<small>${a?TAG[a.k]:(i===stage&&!over?'ahora':'')}</small></div>`}).join('');
-  $('log').innerHTML=attempts.filter(a=>a.k!=='win').map(a=>`<li class="${a.k}"><b>${LBL[a.i]}</b><span>${a.k==='skip'?'Saltada':(a.k==='part'?'≈ ':'✕ ')+esc(a.txt)}</span>${a.k==='part'?'<em>artista correcto</em>':''}</li>`).join('');
-  $('ml').textContent=over?'Escuchá el fragmento completo con “Escuchar 30 s”':'Fragmento de '+LBL[stage]+(stage<4?' · si fallás pasás a '+LBL[stage+1]:' · última oportunidad');
-  $('skipBtn').textContent=over?'Saltar':(stage<4?'Saltar → '+LBL[stage+1]:'Rendirse');
+    return `<div class="st ${c}">${l}<small>${a?tr(TAG[a.k]):(i===stage&&!over?tr('ahora'):'')}</small></div>`}).join('');
+  $('log').innerHTML=attempts.filter(a=>a.k!=='win').map(a=>`<li class="${a.k}"><b>${LBL[a.i]}</b><span>${a.k==='skip'?tr('Saltada'):(a.k==='part'?'≈ ':'✕ ')+esc(a.txt)}</span>${a.k==='part'?'<em>'+tr('artista correcto')+'</em>':''}</li>`).join('');
+  $('ml').textContent=over?tr('Escuchá el fragmento completo con “Escuchar 30 s”'):tr('Fragmento de {0}',LBL[stage])+(stage<4?tr(' · si fallás pasás a {0}',LBL[stage+1]):tr(' · última oportunidad'));
+  $('skipBtn').textContent=over?tr('Saltar'):(stage<4?tr('Saltar → {0}',LBL[stage+1]):tr('Rendirse'));
   $('skipBtn').disabled=$('goBtn').disabled=$('guess').disabled=over||!cur;
+  document.body.classList.toggle('midround',!!cur&&!over);
   renderScore();
 }
 function renderStats(){
   $('sPlayed').textContent=stats.played;$('sPct').textContent=(stats.played?Math.round(stats.won/stats.played*100):0)+'%';
   $('sStreak').textContent=stats.streak;$('sBest').textContent=stats.best;
   const lost=stats.played-stats.won,rows=[...stats.dist,lost],mx=Math.max(1,...rows);
-  $('dist').innerHTML=rows.map((v,i)=>`<div><b>${i<5?LBL[i]:'Perdí'}</b><span style="width:${v/mx*100}%"></span><em>${v}</em></div>`).join('');
+  $('dist').innerHTML=rows.map((v,i)=>`<div><b>${i<5?LBL[i]:tr('Perdí')}</b><span style="width:${v/mx*100}%"></span><em>${v}</em></div>`).join('');
 }
 let roundId=0;
 async function newRound(){
   const my=++roundId;$('nextBtn').hidden=false;stopAudio();over=false;stage=0;attempts=[];picked=null;cur=null;
-  $('res').classList.remove('on');$('lab').textContent='?';$('title').textContent=mode.type==='party'?'Turno de '+mode.players[mode.turn].n:'¿Qué canción es?';
-  $('guess').value='';$('msg').textContent='';$('fill').style.width='0';$('playBtn').disabled=true;renderSteps();$('ml').textContent='Buscando una canción…';
+  $('res').classList.remove('on');$('lab').textContent='?';$('title').textContent=mode.type==='party'?tr('Turno de {0}',mode.players[mode.turn].n):tr('¿Qué canción es?');
+  $('guess').value='';$('msg').textContent='';$('fill').style.width='0';$('playBtn').disabled=true;renderSteps();$('ml').textContent=tr('Buscando una canción…');
   if(mode.type==='party')handoff();
   let got;
   try{got=await (nextP||prepare());}catch(e){if(my!==roundId)return;nextP=null;
-    if(e.message==='vacio'){$('ml').textContent='No hay canciones con esos filtros.';$('msg').textContent='Sumá épocas, idiomas o estilos abajo.';return}
-    $('ml').textContent='Sin conexión con iTunes.';$('msg').innerHTML='No pude traer la canción. Revisá internet y tocá <button class="btn yel" id="retry">Reintentar</button>';$('retry').onclick=newRound;return}
+    if(e.message==='vacio'){$('ml').textContent=tr('No hay canciones con esos filtros.');$('msg').textContent=tr('Sumá épocas, idiomas o estilos abajo.');return}
+    $('ml').textContent=tr('Sin conexión con iTunes.');$('msg').innerHTML=tr('No pude traer la canción. Revisá internet y tocá')+' <button class="btn yel" id="retry">'+tr('Reintentar')+'</button>';$('retry').onclick=newRound;return}
   if(my!==roundId)return;cur=got;
   const last=mode.type==='duel'&&mode.done+1>=mode.total;
   nextP=last?null:prepare();if(nextP)nextP.catch(()=>{nextP=null});
@@ -4014,31 +4145,31 @@ function finish(win){
   const rec={t:s.t,a:byline(s),win,pts,at:attempts.slice()};
   if(mode.type==='solo'){stats.played++;
     if(win){stats.won++;stats.streak++;stats.best=Math.max(stats.best,stats.streak);stats.dist[stage]++}else stats.streak=0;
-    store.set('stats',stats);renderStats();$('nextBtn').textContent='Siguiente canción';}
+    store.set('stats',stats);renderStats();$('nextBtn').textContent=tr('Siguiente canción');}
   else if(mode.type==='party'){const m=mode;m.players[m.turn].pts+=pts;m.players[m.turn].hist.push(rec);
     const lastT=m.turn===m.players.length-1&&m.round===m.rounds;
-    $('nextBtn').textContent=lastT?'Ver resultados':'Turno de '+m.players[(m.turn+1)%m.players.length].n;}
+    $('nextBtn').textContent=lastT?tr('Ver resultados'):tr('Turno de {0}',m.players[(m.turn+1)%m.players.length].n);}
   else if(mode.type==='duel'){const m=mode;m.pts+=pts;m.hist.push(rec);m.done++;
-    $('nextBtn').textContent=m.done>=m.total?'Ver resultado':'Siguiente ('+(m.done+1)+'/'+m.total+')';}
+    $('nextBtn').textContent=m.done>=m.total?tr('Ver resultado'):tr('Siguiente ({0}/{1})',m.done+1,m.total);}
   renderSteps();
   const who=mode.type==='party'?mode.players[mode.turn].n+': ':'';
-  $('title').textContent=win?who+'¡La sacaste en '+LBL[stage]+'! +'+pts:who+(mode.type==='solo'?'Perdiste… era esta':'No la sacaste… era esta');
-  $('msg').textContent='';$('rTitle').textContent=s.t;$('rArtist').textContent=byline(s);$('rYear').textContent=s.y+' · '+GEN.find(g=>g[0]===s.g)[1];
-  $('rArt').src=i.art||'';$('rArt').hidden=!i.art;$('rArt').alt='Tapa de '+s.t;$('rLink').href=i.link||'#';
+  $('title').textContent=win?who+tr('¡La sacaste en {0}! +{1}',LBL[stage],pts):who+(mode.type==='solo'?tr('Perdiste… era esta'):tr('No la sacaste… era esta'));
+  $('msg').textContent='';$('rTitle').textContent=s.t;$('rArtist').textContent=byline(s);$('rYear').textContent=s.y+' · '+tr(GEN.find(g=>g[0]===s.g)[1]);
+  $('rArt').src=i.art||'';$('rArt').hidden=!i.art;$('rArt').alt=tr('Tapa de {0}',s.t);$('rLink').href=i.link||'#';
   $('lab').innerHTML='';if(i.art){const im=document.createElement('img');im.src=i.art;im.alt='';$('lab').appendChild(im)}
   $('guess').value='';hideSugg();
   $('res').classList.add('on');
-  if(mode.type==='room'){$('nextBtn').hidden=true;$('msg').textContent='Esperando a que terminen los demás…';roomProgress();renderChat();$('fullBtn').focus({preventScroll:true})}
+  if(mode.type==='room'){$('nextBtn').hidden=true;$('msg').textContent=tr('Esperando a que terminen los demás…');roomProgress();renderChat();$('fullBtn').focus({preventScroll:true})}
   else $('nextBtn').focus({preventScroll:true});
 }
 function advance(){if(stage>=4){finish(false);return}stage++;renderSteps();$('fill').style.width='0';}
 function submit(){
-  if(over||!cur)return;const txt=$('guess').value.trim();if(!txt&&!picked){$('msg').textContent='Escribí algo o elegí de la lista.';return}
+  if(over||!cur)return;const txt=$('guess').value.trim();if(!txt&&!picked){$('msg').textContent=tr('Escribí algo o elegí de la lista.');return}
   hideSugg();
   if(isRight(picked,txt)){attempts.push({i:stage,k:'win'});finish(true);return}
   const part=isPartial(picked,txt);
   attempts.push({i:stage,k:part?'part':'bad',txt:picked?picked.t+' — '+byline(picked):txt,id:picked?picked.id:null});
-  $('msg').textContent=stage<4?(part?'¡Casi! El artista es correcto, pero no es esa canción.':'No es esa. Escuchá un poco más.'):'';$('guess').value='';picked=null;advance();if(mode.type==='room')roomProgress();
+  $('msg').textContent=stage<4?(part?tr('¡Casi! El artista es correcto, pero no es esa canción.'):tr('No es esa. Escuchá un poco más.')):'';$('guess').value='';picked=null;advance();if(mode.type==='room')roomProgress();
 }
 $('goBtn').onclick=submit;
 $('skipBtn').onclick=()=>{if(over||!cur)return;hideSugg();attempts.push({i:stage,k:'skip'});$('msg').textContent='';advance();if(mode.type==='room')roomProgress();};
@@ -4053,8 +4184,8 @@ $('nextBtn').onclick=()=>{
 };
 $('copyBtn').onclick=()=>{
   const won=attempts.some(a=>a.k==='win');
-  const t=`🎵 Songdle ${won?'— la saqué en '+LBL[stage]:'— no la saqué'}\n${sq(attempts)}\nRacha: ${stats.streak}`;
-  const ok=()=>{$('copyBtn').textContent='¡Copiado!';setTimeout(()=>$('copyBtn').textContent='Copiar resultado',1600)};
+  const t=`🎵 Songdle ${won?tr('— la saqué en {0}',LBL[stage]):tr('— no la saqué')}\n${sq(attempts)}\n${tr('Racha')}: ${stats.streak}${/^https?:/.test(location.protocol)?'\n'+location.href.split('#')[0]:''}`;
+  const ok=()=>{$('copyBtn').textContent=tr('¡Copiado!');setTimeout(()=>$('copyBtn').textContent=tr('Copiar resultado'),1600)};
   try{navigator.clipboard.writeText(t).then(ok,()=>{$('msg').textContent=t})}catch(e){$('msg').textContent=t}
 };
 
@@ -4094,8 +4225,8 @@ function showSugg(){
   const all=searchSongs($('guess').value,400).filter(s=>!tried.has(s.id));
   hits=all.slice(0,80);
   hi=-1;if(!hits.length){hideSugg();return}
-  $('sugg').innerHTML=(all.length>8?`<p class="scount">${all.length} canciones${all.length>hits.length?' · se muestran '+hits.length+', seguí escribiendo para achicar la lista':' · deslizá para ver todas'}</p>`:'')
-    +hits.map((s,i)=>`<div role="option" data-i="${i}">${esc(s.t)}<small>${esc(s.a)}${s.feat.length?' · con <b>'+esc(s.feat.join(', '))+'</b>':''}</small></div>`).join('');
+  $('sugg').innerHTML=(all.length>8?`<p class="scount">${tr('{0} canciones',all.length)}${all.length>hits.length?tr(' · se muestran {0}, seguí escribiendo para achicar la lista',hits.length):tr(' · deslizá para ver todas')}</p>`:'')
+    +hits.map((s,i)=>`<div role="option" data-i="${i}">${esc(s.t)}<small>${esc(s.a)}${s.feat.length?' · '+tr('con')+' <b>'+esc(s.feat.join(', '))+'</b>':''}</small></div>`).join('');
   $('sugg').scrollTop=0;
   $('sugg').classList.add('on');
 }
@@ -4121,6 +4252,38 @@ try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}
 const mobile=()=>matchMedia('(max-width:600px)').matches;
 if(mobile())$('optwrap').open=false;
 $('guess').addEventListener('focus',()=>{if(!mobile())return;setTimeout(()=>{const r=$('guess').getBoundingClientRect();if(r.top>90||r.top<0)window.scrollBy({top:r.top-12,behavior:'smooth'})},300)});
+
+/* ---------- idioma de la interfaz ---------- */
+function applyStatic(){
+  document.documentElement.lang=LANG;
+  document.querySelectorAll('[data-i18n]').forEach(el=>{el.textContent=tr(el.dataset.i18n)});
+  document.querySelectorAll('[data-i18n-ph]').forEach(el=>{el.placeholder=tr(el.dataset.i18nPh)});
+  document.querySelectorAll('[data-i18n-al]').forEach(el=>{el.setAttribute('aria-label',tr(el.dataset.i18nAl))});
+  document.querySelectorAll('[data-i18n-ti]').forEach(el=>{el.title=tr(el.dataset.i18nTi)});
+  $('langCur').textContent=UI_LANGS.find(l=>l[0]===LANG)[2];
+  $('langMenu').querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-checked',b.dataset.lang===LANG));
+}
+function setLang(l){
+  LANG=l;try{localStorage.setItem('songdle_uilang',JSON.stringify(l))}catch(e){}
+  applyStatic();renderFilters();renderStats();renderSteps();applyVol();
+  if(!over&&mode.type!=='room')$('title').textContent=mode.type==='party'?tr('Turno de {0}',mode.players[mode.turn].n):tr('¿Qué canción es?');
+  if(over&&mode.type==='solo')$('nextBtn').textContent=tr('Siguiente canción');
+  if(chat.on){chatLayout();renderChat()}
+  if(room&&room.view&&room.view.phase==='lobby'&&!$('modal').hidden)roomLobby();
+}
+function langMenu(open){$('langMenu').hidden=!open;$('langBtn').setAttribute('aria-expanded',open);if(open)($('langMenu').querySelector('[aria-checked=true]')||$('langMenu').querySelector('button')).focus()}
+$('langBtn').onclick=e=>{e.stopPropagation();langMenu($('langMenu').hidden)};
+$('langMenu').addEventListener('click',e=>{const b=e.target.closest('[data-lang]');if(!b)return;langMenu(false);setLang(b.dataset.lang);$('langBtn').focus()});
+$('langMenu').addEventListener('keydown',e=>{const bs=[...$('langMenu').querySelectorAll('button')],i=bs.indexOf(document.activeElement);
+  if(e.key==='ArrowDown'){e.preventDefault();bs[(i+1)%bs.length].focus()}else if(e.key==='ArrowUp'){e.preventDefault();bs[(i-1+bs.length)%bs.length].focus()}
+  else if(e.key==='Escape'){e.stopPropagation();langMenu(false);$('langBtn').focus()}});
+document.addEventListener('click',e=>{if(!$('langMenu').hidden&&!e.target.closest('.langsel'))langMenu(false)});
+if(KOFI_URL){$('kofi').href=KOFI_URL;$('kofi').hidden=false;document.body.classList.add('haskofi');
+  /* en el celular aparece recién cuando bajás del juego (filtros, estadísticas), así no tapa nada mientras jugás */
+  const band=document.querySelector('.band');let tk=0;
+  const chk=()=>{tk=0;document.body.classList.toggle('pastband',band.getBoundingClientRect().bottom<innerHeight*0.45)};
+  addEventListener('scroll',()=>{if(!tk)tk=requestAnimationFrame(chk)},{passive:true});addEventListener('resize',chk);chk()}
+applyStatic();
 renderFilters();renderStats();setModeButtons();renderSteps();
 const hm=location.hash.match(/^#duelo-([0-9A-Za-z-]+)$/);
 const hr=location.hash.match(/^#sala-([0-9A-Za-z]{5})$/);
