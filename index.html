@@ -3,7 +3,25 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Songdle 80s a hoy</title>
+<title>Songdle · Adiviná la canción en 0,2 segundos</title>
+<meta name="description" content="Juego gratis de adivinar canciones: escuchás 0,2 segundos y tenés que sacarla. Canción del día, sala online con amigos, modo fiesta y duelos. Pop, rock, rap, trap, reggaetón y más.">
+<meta name="theme-color" content="#d9312a">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Songdle">
+<meta property="og:title" content="Songdle · ¿La sacás en 0,2 segundos?">
+<meta property="og:description" content="Adiviná la canción con un pedacito. Canción del día, sala online con amigos, modo fiesta y duelos. Gratis.">
+<meta property="og:url" content="https://ovel568.github.io/songdle/">
+<meta property="og:image" content="https://ovel568.github.io/songdle/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Songdle: un vinilo y la pregunta ¿Qué canción es?">
+<meta property="og:locale" content="es_LA">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Songdle · ¿La sacás en 0,2 segundos?">
+<meta name="twitter:description" content="Adiviná la canción con un pedacito. Canción del día, sala online, modo fiesta y duelos. Gratis.">
+<meta name="twitter:image" content="https://ovel568.github.io/songdle/og.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23141010'/%3E%3Ccircle cx='32' cy='32' r='12' fill='%23ffc93c'/%3E%3Ccircle cx='32' cy='32' r='3' fill='%23d9312a'/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="https://ovel568.github.io/songdle/icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
@@ -241,6 +259,23 @@ button,a,input[type=range],summary{touch-action:manipulation;-webkit-tap-highlig
   .mbox{padding:18px;max-height:88vh}
 }
 @media(prefers-reduced-motion:reduce){.rec.spin{animation:none}.kofi{transition:none}}
+
+/* logo = selector de modo */
+button.logo{background:none;border:0;color:inherit;cursor:pointer;padding:6px 10px 6px 4px;margin-left:-4px;border-radius:16px;text-align:left}
+button.logo:hover{background:rgba(255,255,255,.12)}
+button.logo:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+.modepill{font:700 13px/1 Archivo,sans-serif;letter-spacing:0;background:#fff;color:var(--red);border-radius:13px;padding:6px 10px;white-space:nowrap}
+.chev{width:20px;height:20px;flex:none;opacity:.9}
+.mpick{display:grid;gap:10px}
+.mcard{display:grid;grid-template-columns:52px minmax(0,1fr);gap:12px;align-items:center;text-align:left;padding:12px 14px;border-radius:14px;border:2px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;font:inherit}
+.mcard:hover{border-color:var(--red)}
+.mcard:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.mcard.on{border-color:var(--red);box-shadow:inset 0 0 0 1px var(--red)}
+.mcard .mic{width:52px;height:52px;border-radius:14px;background:var(--red);display:grid;place-items:center;font-size:26px}
+.mcard b{display:block;font:400 17px/1.2 "Archivo Black",sans-serif}
+.mcard small{display:block;color:var(--soft);font-size:14px;line-height:1.35;margin-top:3px}
+.mcard.daily .mic{background:var(--yel)}
+@media(max-width:600px){.modepill{font-size:12px;padding:5px 8px}.chev{width:17px;height:17px}.mcard{grid-template-columns:44px minmax(0,1fr);padding:10px 12px}.mcard .mic{width:44px;height:44px;font-size:22px}.mcard b{font-size:16px}}
 /* selector de idioma */
 .topr{display:flex;align-items:center;gap:18px}
 .langsel{position:relative}
@@ -281,7 +316,7 @@ body.haskofi footer{padding-bottom:96px}
 </head>
 <body>
 <header class="top">
-  <div class="logo"><i></i>Songdle</div>
+  <button class="logo" id="logoBtn" aria-haspopup="dialog" aria-label="Elegir modo de juego" data-i18n-al="Elegir modo de juego"><i></i><span class="lname">Songdle</span><span class="modepill" id="modePill">Solo</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
   <div class="topr">
   <div class="stats" aria-label="Estadísticas" data-i18n-al="Estadísticas">
     <div><b id="sPlayed">0</b><span data-i18n="jugadas">jugadas</span></div>
@@ -309,12 +344,6 @@ body.haskofi footer{padding-bottom:96px}
     </div>
 
     <div class="panel">
-      <div class="modes" id="modes" role="group" aria-label="Modo de juego" data-i18n-al="Modo de juego">
-        <button class="mode" data-m="solo" aria-pressed="true" data-i18n="Solo">Solo</button>
-        <button class="mode" data-m="room" aria-pressed="false" data-i18n="Sala online">Sala online</button>
-        <button class="mode" data-m="party" aria-pressed="false" data-i18n="Fiesta · mismo celu">Fiesta · mismo celu</button>
-        <button class="mode" data-m="duel" aria-pressed="false" data-i18n="Duelo con código">Duelo con código</button>
-      </div>
       <div class="score" id="score" hidden></div>
       <div>
         <h1 id="title">¿Qué canción es?</h1>
@@ -3365,7 +3394,7 @@ const ES=`1980|Radio Futura|Enamorado de la Moda Juvenil|||e|||1231167951
 const TX={
 'jugadas':['played','jogadas'],'aciertos':['win rate','acertos'],'racha':['streak','sequência'],'mejor':['best','melhor'],
 'Estadísticas':['Statistics','Estatísticas'],'Modo de juego':['Game mode','Modo de jogo'],
-'Solo':['Solo','Solo'],'Sala online':['Online room','Sala online'],'Fiesta · mismo celu':['Party · one phone','Festa · mesmo celular'],'Duelo con código':['Duel with code','Duelo com código'],
+'Solo':['Solo','Solo'],'Sala online':['Online room','Sala online'],'Fiesta · mismo dispositivo':['Party · same device','Festa · mesmo dispositivo'],'Duelo con código':['Duel with code','Duelo com código'],
 '¿Qué canción es?':['What song is it?','Que música é essa?'],
 'Tenés 5 oportunidades: 0,2 s, 0,5 s, 2 s, 15 s y 30 s. Si fallás o saltás, escuchás un poco más. Amarillo = erraste el tema pero el artista es correcto. Si en los 30 s no la sacás, perdiste.':['You get 5 tries: 0.2 s, 0.5 s, 2 s, 15 s and 30 s. If you miss or skip, you hear a bit more. Yellow = wrong song but right artist. If you don’t get it by 30 s, you lose.','Você tem 5 chances: 0,2 s, 0,5 s, 2 s, 15 s e 30 s. Se errar ou pular, ouve um pouco mais. Amarelo = música errada, mas artista certo. Se não acertar até os 30 s, perdeu.'],
 '5 oportunidades, de 0,2 s a 30 s. Amarillo = artista correcto.':['5 tries, from 0.2 s to 30 s. Yellow = right artist.','5 chances, de 0,2 s a 30 s. Amarelo = artista certo.'],
@@ -3401,13 +3430,13 @@ const TX={
 'Ronda':['Round','Rodada'],'Duelo':['Duel','Duelo'],'Canción':['Song','Música'],'Sala':['Room','Sala'],
 /* fiesta */
 'Jugador':['Player','Jogador'],'Jugador {0}':['Player {0}','Jogador {0}'],'¿Salir de la sala?':['Leave the room?','Sair da sala?'],'Si salís, dejás la partida en curso.':['If you leave, you quit the current game.','Se sair, você abandona a partida.'],'Salir':['Leave','Sair'],'Seguir jugando':['Keep playing','Continuar jogando'],
-'Modo fiesta':['Party mode','Modo festa'],'Juegan por turnos en este celular: cada uno escucha su canción y se pasan el teléfono. Gana el que suma más puntos.':['Take turns on this phone: each player hears their song and passes the phone along. Most points wins.','Joguem por turnos neste celular: cada um ouve sua música e passa o telefone. Ganha quem fizer mais pontos.'],
+'Modo fiesta':['Party mode','Modo festa'],'Juegan por turnos en este dispositivo (celular, tablet o PC): cada uno escucha su canción y se lo pasa al siguiente. Gana el que suma más puntos.':['Take turns on this device (phone, tablet or computer): each player hears their song and passes it on. Most points wins.','Joguem por turnos neste dispositivo (celular, tablet ou PC): cada um ouve sua música e passa para o próximo. Ganha quem fizer mais pontos.'],
 'Puntos':['Points','Pontos'],'Nombre del jugador {0}':['Player {0} name','Nome do jogador {0}'],'Quitar jugador':['Remove player','Remover jogador'],'Agregar jugador':['Add player','Adicionar jogador'],'Canciones por jugador':['Songs per player','Músicas por jogador'],'Empezar':['Start','Começar'],'Cancelar':['Cancel','Cancelar'],
-'Ronda {0} de {1}':['Round {0} of {1}','Rodada {0} de {1}'],'Le toca a {0}':['{0}’s turn','Vez de {0}'],'Pasale el celular. Los demás, ¡no soplen!':['Hand them the phone. Everyone else: no hints!','Passe o celular. Os outros: nada de soprar!'],'¡Estoy listo!':['I’m ready!','Estou pronto!'],
+'Ronda {0} de {1}':['Round {0} of {1}','Rodada {0} de {1}'],'Le toca a {0}':['{0}’s turn','Vez de {0}'],'Pasale el dispositivo. Los demás, ¡no soplen!':['Hand them the device. Everyone else: no hints!','Passe o dispositivo. Os outros: nada de soprar!'],'¡Estoy listo!':['I’m ready!','Estou pronto!'],
 '¡Empate!':['It’s a tie!','Empate!'],'¡Ganó {0}!':['{0} wins!','{0} venceu!'],'{0} de {1} acertadas':['{0} of {1} correct','{0} de {1} certas'],'Revancha':['Rematch','Revanche'],'Copiar resultados':['Copy results','Copiar resultados'],'Volver a modo solo':['Back to solo','Voltar ao modo solo'],
 /* duelo */
 'Ese duelo no tiene suficientes canciones.':['That duel doesn’t have enough songs.','Esse duelo não tem músicas suficientes.'],
-'Para jugar contra un amigo, cada uno en su celular. Con el mismo código les tocan las mismas canciones, en el mismo orden.':['Play against a friend, each on your own phone. The same code gives you the same songs, in the same order.','Para jogar contra um amigo, cada um no seu celular. Com o mesmo código vocês recebem as mesmas músicas, na mesma ordem.'],
+'Para jugar contra un amigo, cada uno en su dispositivo. Con el mismo código les tocan las mismas canciones, en el mismo orden.':['Play against a friend, each on your own device. The same code gives you the same songs, in the same order.','Para jogar contra um amigo, cada um no seu dispositivo. Com o mesmo código vocês recebem as mesmas músicas, na mesma ordem.'],
 'Crear un duelo':['Create a duel','Criar um duelo'],'Usa los filtros que tenés elegidos ahora (épocas, idioma, estilo y dificultad).':['Uses the filters you have selected now (decades, language, genre and difficulty).','Usa os filtros que você escolheu agora (épocas, idioma, estilo e dificuldade).'],'Crear código':['Create code','Criar código'],'Unirme a un duelo':['Join a duel','Entrar em um duelo'],'Ej:':['E.g.:','Ex.:'],'Código del duelo':['Duel code','Código do duelo'],'Jugar':['Play','Jogar'],
 'Faltan canciones':['Not enough songs','Faltam músicas'],'Con los filtros actuales no alcanzan. Sumá épocas o estilos.':['There aren’t enough with the current filters. Add decades or genres.','Com os filtros atuais não dá. Adicione épocas ou estilos.'],'Volver':['Back','Voltar'],
 '🎵 Te desafío a un Songdle: {0} canciones.':['🎵 I challenge you to a Songdle: {0} songs.','🎵 Te desafio para um Songdle: {0} músicas.'],'Código':['Code','Código'],'Tu código de duelo':['Your duel code','Seu código de duelo'],
@@ -3436,7 +3465,18 @@ const TX={
 'Cargando la próxima canción…':['Loading the next song…','Carregando a próxima música…'],'Preparando el fragmento para todos…':['Getting the clip ready for everyone…','Preparando o trecho para todos…'],'Canción {0} de {1}':['Song {0} of {1}','Música {0} de {1}'],'Cargando el fragmento…':['Loading the clip…','Carregando o trecho…'],
 '¡Se terminó el tiempo! Era esta':['Time’s up! It was this one','O tempo acabou! Era esta'],'Siguiente canción (para todos)':['Next song (for everyone)','Próxima música (para todos)'],'Esta ronda: {0}':['This round: {0}','Esta rodada: {0}'],' — esperá los resultados…':[' — wait for the results…',' — espere os resultados…'],' — esperando al anfitrión…':[' — waiting for the host…',' — esperando o anfitrião…'],
 '{0} s promedio':['{0} s average','{0} s em média'],'+{0} por velocidad':['+{0} for speed','+{0} por velocidade'],'Desempate: más canciones acertadas y después el menor tiempo promedio.':['Tiebreak: most songs correct, then lowest average time.','Desempate: mais músicas certas e depois o menor tempo médio.'],'Salir de la sala':['Leave room','Sair da sala'],'Si el anfitrión arma la revancha, entrás solo.':['If the host sets up a rematch, you’ll join automatically.','Se o anfitrião fizer a revanche, você entra automaticamente.'],
-'desconectado':['disconnected','desconectado'],'🙈 Mensaje oculto: menciona la canción. Lo ves cuando termines la ronda.':['🙈 Hidden message: it mentions the song. You’ll see it when you finish the round.','🙈 Mensagem oculta: menciona a música. Você vê quando terminar a rodada.'],'Todavía no hay mensajes. ¡Saludá!':['No messages yet. Say hi!','Ainda não há mensagens. Dê um oi!'],'{0} jugador':['{0} player','{0} jogador'],'{0} jugadores':['{0} players','{0} jogadores']
+'desconectado':['disconnected','desconectado'],'🙈 Mensaje oculto: menciona la canción. Lo ves cuando termines la ronda.':['🙈 Hidden message: it mentions the song. You’ll see it when you finish the round.','🙈 Mensagem oculta: menciona a música. Você vê quando terminar a rodada.'],'Todavía no hay mensajes. ¡Saludá!':['No messages yet. Say hi!','Ainda não há mensagens. Dê um oi!'],'{0} jugador':['{0} player','{0} jogador'],'{0} jugadores':['{0} players','{0} jogadores'],
+'Elegir modo de juego':['Choose game mode','Escolher modo de jogo'],'Elegí cómo jugar':['Choose how to play','Escolha como jogar'],
+'Canción del día':['Song of the day','Música do dia'],'La misma canción para todo el mundo, una por día. Compartí tu resultado.':['The same song for everyone, one a day. Share your result.','A mesma música para todo mundo, uma por dia. Compartilhe seu resultado.'],
+'Canciones sin fin, elegidas con tus filtros.':['Endless songs, picked with your filters.','Músicas sem fim, escolhidas com seus filtros.'],
+'En vivo con amigos, cada uno en su dispositivo, con chat y marcador.':['Live with friends, each on their own device, with chat and scoreboard.','Ao vivo com amigos, cada um no seu dispositivo, com chat e placar.'],
+'Por turnos en un solo dispositivo. Ideal para juntadas.':['Take turns on one device. Great for get-togethers.','Por turnos em um só dispositivo. Ideal para encontros.'],
+'Mismas canciones para los dos, cada uno a su ritmo y cuando quiera.':['Same songs for both of you, each at your own pace, whenever you want.','As mesmas músicas para os dois, cada um no seu ritmo e quando quiser.'],
+'Canción del día #{0}':['Song of the day #{0}','Música do dia #{0}'],'La misma para todos':['Same for everyone','A mesma para todos'],
+'La canción del día es la misma para todos: no usa tus filtros.':['The song of the day is the same for everyone: your filters don’t apply.','A música do dia é a mesma para todos: não usa seus filtros.'],
+'Seguir en modo libre':['Keep playing (solo)','Continuar no modo solo'],'Compartir resultado':['Share result','Compartilhar resultado'],
+'Racha diaria: {0} · Próxima canción en {1}':['Daily streak: {0} · Next song in {1}','Sequência diária: {0} · Próxima música em {1}'],
+'la saqué en {0}':['got it in {0}','acertei em {0}'],'no la saqué':['didn’t get it','não acertei'],'¿La sacás?':['Can you get it?','Você consegue?']
 };
 const UI_LANGS=[['es','Español','ES'],['en','English','EN'],['pt','Português','PT']];
 let LANG=(()=>{try{const v=JSON.parse(localStorage.getItem('songdle_uilang')||'null');if(['es','en','pt'].includes(v))return v}catch(e){}
@@ -3480,7 +3520,7 @@ const poolOf=f=>BANK.filter(s=>s.tid!=='x'&&f.dec.includes(decOf(s.y))&&[...s.sr
 const pool=()=>poolOf(activeF());
 function chips(arr,isOn,attr){return arr.map(([k,l])=>`<button class="chip" ${attr}="${k}" aria-pressed="${isOn(k)}">${tr(l)}</button>`).join('')}
 function renderFilters(){
-  const f=activeF(),lock=mode.type==='duel'||(mode.type==='room'&&room&&room.role==='guest');
+  const f=activeF(),lock=mode.type==='duel'||mode.type==='daily'||(mode.type==='room'&&room&&room.role==='guest');
   $('decades').innerHTML=chips(DEC,d=>f.dec.includes(d),'data-d');
   $('langs').innerHTML=chips(LANGS,k=>f.lang===k,'data-l');
   $('gens').innerHTML=chips(GEN,k=>f.gen.includes(k),'data-g');
@@ -3490,11 +3530,11 @@ function renderFilters(){
   document.querySelectorAll('.opts .chip').forEach(b=>b.disabled=lock);
   const n=pool().length;
   if($('optSum'))$('optSum').textContent=tr('{0} canciones con estos filtros',n);
-  $('poolNote').textContent=lock?tr(mode.type==='room'?'En la sala se usan los filtros del anfitrión.':'En un duelo se usan los filtros del código: no se pueden cambiar.'):(tr('{0} canciones con estos filtros (de {1} en total).',n,BANK.filter(s=>s.tid!=='x').length)+(n<10?' '+tr('Son pocas: sumá épocas o estilos.'):''));
+  $('poolNote').textContent=lock?tr(mode.type==='daily'?'La canción del día es la misma para todos: no usa tus filtros.':mode.type==='room'?'En la sala se usan los filtros del anfitrión.':'En un duelo se usan los filtros del código: no se pueden cambiar.'):(tr('{0} canciones con estos filtros (de {1} en total).',n,BANK.filter(s=>s.tid!=='x').length)+(n<10?' '+tr('Son pocas: sumá épocas o estilos.'):''));
 }
 function toggle(arr,v){return arr.includes(v)?(arr.length>1?arr.filter(x=>x!==v):arr):[...arr,v]}
 document.querySelector('.opts').addEventListener('click',e=>{
-  const b=e.target.closest('.chip');if(!b||b.disabled||mode.type==='duel')return;
+  const b=e.target.closest('.chip');if(!b||b.disabled||mode.type==='duel'||mode.type==='daily')return;
   if(b.dataset.d)filt.dec=toggle(filt.dec,+b.dataset.d);
   else if(b.dataset.l)filt.lang=b.dataset.l;
   else if(b.dataset.g)filt.gen=toggle(filt.gen,b.dataset.g);
@@ -3583,6 +3623,9 @@ async function loadAudio(url){
   catch(e){const el=new Audio();el.preload='auto';el.src=url;el.load();return {el};}
 }
 async function prepare(){
+  if(mode.type==='daily'){const q=dailySeq();
+    for(let k=0;k<6;k++){const song=q[(mode.num-1+k*101)%q.length];const info=await lookup(song);if(!info)continue;info.audio=await loadAudio(info.url);return {song,info}}
+    throw new Error('nada');}
   if(mode.type==='duel'){
     const m=mode;
     while(m.ptr<m.queue.length){
@@ -3642,15 +3685,52 @@ function copyText(t,btn){
 const sq=at=>LBL.map((l,i)=>{const a=at[i];return a?({win:'🟩',part:'🟨',skip:'⬛',bad:'🟥'})[a.k]:'⬜'}).join('');
 
 /* ---------- modos ---------- */
-function setModeButtons(){document.querySelectorAll('#modes .mode').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===mode.type))}
-$('modes').addEventListener('click',e=>{const b=e.target.closest('.mode');if(!b)return;
-  if(mode.type==='room'){if(b.dataset.m==='room'){if(room&&room.view&&room.view.phase==='lobby')roomLobby();return}
-    openModal(`<h2>${tr('¿Salir de la sala?')}</h2><p>${tr('Si salís, dejás la partida en curso.')}</p><div class="row"><button class="btn red" data-a="y">${tr('Salir')}</button><button class="btn line" data-a="n">${tr('Seguir jugando')}</button></div>`,{y:()=>{closeModal();leaveRoom();startSolo()},n:closeModal},true);return}
-  if(b.dataset.m==='solo'){if(mode.type!=='solo'){startSolo()}}
-  else if(b.dataset.m==='party')partySetup();
-  else if(b.dataset.m==='room')roomSetup();
+const MODES=[['daily','📅','Canción del día','La misma canción para todo el mundo, una por día. Compartí tu resultado.'],
+  ['solo','🎧','Solo','Canciones sin fin, elegidas con tus filtros.'],
+  ['room','🌐','Sala online','En vivo con amigos, cada uno en su dispositivo, con chat y marcador.'],
+  ['party','🎉','Fiesta · mismo dispositivo','Por turnos en un solo dispositivo. Ideal para juntadas.'],
+  ['duel','⚔️','Duelo con código','Mismas canciones para los dos, cada uno a su ritmo y cuando quiera.']];
+function setModeButtons(){const m=MODES.find(x=>x[0]===mode.type);$('modePill').textContent=m?tr(m[2]):''}
+function goMode(m){
+  if(m==='solo'){if(mode.type!=='solo')startSolo()}
+  else if(m==='daily'){if(mode.type!=='daily')startDaily()}
+  else if(m==='party')partySetup();
+  else if(m==='room')roomSetup();
   else duelSetup();
-});
+}
+function chooseMode(m){
+  closeModal();
+  if(mode.type==='room'){if(m==='room'){if(room&&room.view&&room.view.phase==='lobby')roomLobby();return}
+    openModal(`<h2>${tr('¿Salir de la sala?')}</h2><p>${tr('Si salís, dejás la partida en curso.')}</p><div class="row"><button class="btn red" data-a="y">${tr('Salir')}</button><button class="btn line" data-a="n">${tr('Seguir jugando')}</button></div>`,{y:()=>{closeModal();leaveRoom();startSolo();if(m!=='solo')goMode(m)},n:closeModal},true);return}
+  goMode(m);
+}
+function modePicker(){
+  store.set('seen',1);
+  openModal(`<h2>${tr('Elegí cómo jugar')}</h2><div class="mpick">${MODES.map(([k,ic,t,d])=>`<button class="mcard${k==='daily'?' daily':''}${mode.type===k?' on':''}" data-a="pick" data-m="${k}"><span class="mic" aria-hidden="true">${ic}</span><span><b>${tr(t)}${k==='daily'?' #'+Math.max(1,dayNum()):''}</b><small>${tr(d)}</small></span></button>`).join('')}</div>`,{pick:b=>chooseMode(b.dataset.m)},true);
+  const on=$('mbox').querySelector('.mcard.on');if(on)on.focus({preventScroll:true});
+}
+$('logoBtn').onclick=modePicker;
+
+/* ---------- canción del día ---------- */
+const DAY0=Date.UTC(2026,10,28);
+function dayNum(){const d=new Date();return Math.floor((Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())-DAY0)/864e5)+1}
+let DSEQ=null;
+function dailySeq(){if(!DSEQ){const r=mulberry(20261128);DSEQ=BANK.filter(s=>s.h&&s.tid&&s.tid!=='x');
+  for(let i=DSEQ.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[DSEQ[i],DSEQ[j]]=[DSEQ[j],DSEQ[i]]}}return DSEQ}
+let dstats=store.get('daily',{played:0,won:0,streak:0,best:0,lastWin:0}),dailyT=0;
+function startDaily(){
+  if(room)leaveRoom();const n=Math.max(1,dayNum());const sv=store.get('dailystate',null);
+  mode={type:'daily',num:n,saved:sv&&sv.num===n?sv:null};$('nextBtn').hidden=false;nextP=null;setModeButtons();renderFilters();newRound();
+}
+function saveDaily(){if(mode.type!=='daily'||!cur||mode.restoring)return;
+  store.set('dailystate',{num:mode.num,at:attempts.map(a=>({i:a.i,k:a.k,txt:a.txt||'',id:a.id==null?null:a.id})),done:over,win:attempts.some(a=>a.k==='win')})}
+function dailyTick(){
+  if(mode.type!=='daily'||!over){clearInterval(dailyT);return}
+  const d=new Date(),nx=new Date(d.getFullYear(),d.getMonth(),d.getDate()+1),s=Math.max(0,Math.floor((nx-d)/1000));
+  if(s<=0||dayNum()!==mode.num){clearInterval(dailyT);startDaily();return}
+  const p=x=>String(x).padStart(2,'0');
+  $('msg').textContent=tr('Racha diaria: {0} · Próxima canción en {1}',dstats.streak,p(Math.floor(s/3600))+':'+p(Math.floor(s/60)%60)+':'+p(s%60));
+}
 function startSolo(){if(room)leaveRoom();$('nextBtn').hidden=false;mode={type:'solo'};nextP=null;played.clear();setModeButtons();renderFilters();newRound();}
 
 /* fiesta (mismo celular) */
@@ -3658,7 +3738,7 @@ let lastNames=store.get('names',[tr('Jugador {0}',1),tr('Jugador {0}',2)]);
 function partySetup(names){
   names=names||lastNames.slice();let rounds=mode.type==='party'?mode.rounds:5;
   const draw=()=>{
-    openModal(`<h2>${tr('Modo fiesta')}</h2><p>${tr('Juegan por turnos en este celular: cada uno escucha su canción y se pasan el teléfono. Gana el que suma más puntos.')}</p>
+    openModal(`<h2>${tr('Modo fiesta')}</h2><p>${tr('Juegan por turnos en este dispositivo (celular, tablet o PC): cada uno escucha su canción y se lo pasa al siguiente. Gana el que suma más puntos.')}</p>
     <p class="note">${tr('Puntos')}: 0,2 s = 5 · 0,5 s = 4 · 2 s = 3 · 15 s = 2 · 30 s = 1.</p>
     <div class="names">${names.map((n,i)=>`<div class="nrow"><input id="pn${i}" value="${esc(n)}" maxlength="16" aria-label="${tr('Nombre del jugador {0}',i+1)}">${names.length>2?`<button class="btn line" data-a="del" data-i="${i}" aria-label="${tr('Quitar jugador')}">✕</button>`:''}</div>`).join('')}</div>
     ${names.length<6?'<button class="btn line" data-a="add">+ '+tr('Agregar jugador')+'</button>':''}
@@ -3678,7 +3758,7 @@ function partySetup(names){
 }
 function handoff(){
   const p=mode.players[mode.turn];
-  openModal(`<p class="kicker">${tr('Ronda {0} de {1}',mode.round,mode.rounds)}</p><h2>${tr('Le toca a {0}',esc(p.n))}</h2><p>${tr('Pasale el celular. Los demás, ¡no soplen!')}</p>
+  openModal(`<p class="kicker">${tr('Ronda {0} de {1}',mode.round,mode.rounds)}</p><h2>${tr('Le toca a {0}',esc(p.n))}</h2><p>${tr('Pasale el dispositivo. Los demás, ¡no soplen!')}</p>
     <button class="btn red big" data-a="ok">${tr('¡Estoy listo!')}</button>`,{ok:()=>{closeModal();focusGuess()}},false);
 }
 function partyEnd(){
@@ -3715,7 +3795,7 @@ function startDuel(d){
 const duelLink=code=>/^https?:/.test(location.protocol)?location.href.split('#')[0]+'#duelo-'+code:'';
 function duelSetup(pre){
   let ci=1;
-  const draw=()=>openModal(`<h2>${tr('Duelo con código')}</h2><p>${tr('Para jugar contra un amigo, cada uno en su celular. Con el mismo código les tocan las mismas canciones, en el mismo orden.')}</p>
+  const draw=()=>openModal(`<h2>${tr('Duelo con código')}</h2><p>${tr('Para jugar contra un amigo, cada uno en su dispositivo. Con el mismo código les tocan las mismas canciones, en el mismo orden.')}</p>
     <div class="box"><b>${tr('Crear un duelo')}</b><p class="note">${tr('Usa los filtros que tenés elegidos ahora (épocas, idioma, estilo y dificultad).')}</p>
       <div class="chips">${COUNTS.map((c,i)=>`<button class="chip" data-a="cnt" data-i="${i}" aria-pressed="${i===ci}">${tr('{0} canciones',c)}</button>`).join('')}</div>
       <button class="btn red" data-a="create">${tr('Crear código')}</button></div>
@@ -4093,6 +4173,7 @@ function renderScore(){
   else if(mode.type==='duel'){el.hidden=false;
     el.innerHTML=`<span class="pl on">${tr('Duelo')} ${esc(mode.code)}</span><span class="rn">${tr('Canción')} ${Math.min(mode.done+(over?0:1),mode.total)}/${mode.total}</span><span class="pl">${mode.pts} pts</span>`;}
   else if(mode.type==='room'){el.hidden=false;el.innerHTML=roomScoreHTML();}
+  else if(mode.type==='daily'){el.hidden=false;el.innerHTML=`<span class="pl on">📅 ${tr('Canción del día #{0}',mode.num)}</span><span class="rn">${tr('La misma para todos')}</span>`;}
   else{el.hidden=true;el.innerHTML='';}
 }
 function renderSteps(){
@@ -4105,6 +4186,7 @@ function renderSteps(){
   $('skipBtn').textContent=over?tr('Saltar'):(stage<4?tr('Saltar → {0}',LBL[stage+1]):tr('Rendirse'));
   $('skipBtn').disabled=$('goBtn').disabled=$('guess').disabled=over||!cur;
   document.body.classList.toggle('midround',!!cur&&!over);
+  saveDaily();
   renderScore();
 }
 function renderStats(){
@@ -4124,7 +4206,10 @@ async function newRound(){
     if(e.message==='vacio'){$('ml').textContent=tr('No hay canciones con esos filtros.');$('msg').textContent=tr('Sumá épocas, idiomas o estilos abajo.');return}
     $('ml').textContent=tr('Sin conexión con iTunes.');$('msg').innerHTML=tr('No pude traer la canción. Revisá internet y tocá')+' <button class="btn yel" id="retry">'+tr('Reintentar')+'</button>';$('retry').onclick=newRound;return}
   if(my!==roundId)return;cur=got;
-  const last=mode.type==='duel'&&mode.done+1>=mode.total;
+  if(mode.type==='daily'&&mode.saved){const s=mode.saved;attempts=s.at.map(a=>Object.assign({},a));
+    stage=s.done&&s.win?attempts.length-1:Math.min(4,attempts.length);
+    if(s.done){$('playBtn').disabled=false;mode.restoring=true;finish(s.win);mode.restoring=false;return}}
+  const last=(mode.type==='duel'&&mode.done+1>=mode.total)||mode.type==='daily';
   nextP=last?null:prepare();if(nextP)nextP.catch(()=>{nextP=null});
   $('playBtn').disabled=false;renderSteps();if($('modal').hidden)focusGuess();
 }
@@ -4149,6 +4234,9 @@ function finish(win){
   else if(mode.type==='party'){const m=mode;m.players[m.turn].pts+=pts;m.players[m.turn].hist.push(rec);
     const lastT=m.turn===m.players.length-1&&m.round===m.rounds;
     $('nextBtn').textContent=lastT?tr('Ver resultados'):tr('Turno de {0}',m.players[(m.turn+1)%m.players.length].n);}
+  else if(mode.type==='daily'){
+    if(!mode.restoring){dstats.played++;if(win){dstats.won++;dstats.streak=(dstats.lastWin===mode.num-1?dstats.streak:0)+1;dstats.lastWin=mode.num;dstats.best=Math.max(dstats.best,dstats.streak)}else dstats.streak=0;store.set('daily',dstats)}
+    $('nextBtn').textContent=tr('Seguir en modo libre');}
   else if(mode.type==='duel'){const m=mode;m.pts+=pts;m.hist.push(rec);m.done++;
     $('nextBtn').textContent=m.done>=m.total?tr('Ver resultado'):tr('Siguiente ({0}/{1})',m.done+1,m.total);}
   renderSteps();
@@ -4161,6 +4249,8 @@ function finish(win){
   $('res').classList.add('on');
   if(mode.type==='room'){$('nextBtn').hidden=true;$('msg').textContent=tr('Esperando a que terminen los demás…');roomProgress();renderChat();$('fullBtn').focus({preventScroll:true})}
   else $('nextBtn').focus({preventScroll:true});
+  $('copyBtn').textContent=tr(mode.type==='daily'?'Compartir resultado':'Copiar resultado');
+  if(mode.type==='daily'){clearInterval(dailyT);dailyTick();dailyT=setInterval(dailyTick,1000)}
 }
 function advance(){if(stage>=4){finish(false);return}stage++;renderSteps();$('fill').style.width='0';}
 function submit(){
@@ -4180,12 +4270,17 @@ $('nextBtn').onclick=()=>{
     if(m.round>m.rounds){m.round=m.rounds;m.turn=m.players.length-1;stopAudio();partyEnd();return}newRound();}
   else if(mode.type==='duel'){if(mode.done>=mode.total){stopAudio();duelEnd();return}newRound();}
   else if(mode.type==='room'){if(room&&room.role==='host'&&room.phase==='between'){$('nextBtn').hidden=true;hostNext()}}
+  else if(mode.type==='daily')startSolo();
   else newRound();
 };
 $('copyBtn').onclick=()=>{
-  const won=attempts.some(a=>a.k==='win');
-  const t=`🎵 Songdle ${won?tr('— la saqué en {0}',LBL[stage]):tr('— no la saqué')}\n${sq(attempts)}\n${tr('Racha')}: ${stats.streak}${/^https?:/.test(location.protocol)?'\n'+location.href.split('#')[0]:''}`;
-  const ok=()=>{$('copyBtn').textContent=tr('¡Copiado!');setTimeout(()=>$('copyBtn').textContent=tr('Copiar resultado'),1600)};
+  const won=attempts.some(a=>a.k==='win'),site=/^https?:/.test(location.protocol)?location.href.split('#')[0]:'';
+  const t=mode.type==='daily'
+    ?`🎵 Songdle #${mode.num} · ${won?tr('la saqué en {0}',LBL[stage]):tr('no la saqué')}\n${sq(attempts)}\n${tr('¿La sacás?')}${site?' '+site+'#hoy':''}`
+    :`🎵 Songdle ${won?tr('— la saqué en {0}',LBL[stage]):tr('— no la saqué')}\n${sq(attempts)}\n${tr('Racha')}: ${stats.streak}${site?'\n'+site:''}`;
+  const lbl=$('copyBtn').textContent;
+  const ok=()=>{$('copyBtn').textContent=tr('¡Copiado!');setTimeout(()=>$('copyBtn').textContent=lbl,1600)};
+  if(mode.type==='daily'&&navigator.share&&matchMedia('(pointer:coarse)').matches){navigator.share({text:t}).catch(()=>{});return}
   try{navigator.clipboard.writeText(t).then(ok,()=>{$('msg').textContent=t})}catch(e){$('msg').textContent=t}
 };
 
@@ -4267,6 +4362,7 @@ function setLang(l){
   LANG=l;try{localStorage.setItem('songdle_uilang',JSON.stringify(l))}catch(e){}
   applyStatic();renderFilters();renderStats();renderSteps();applyVol();
   if(!over&&mode.type!=='room')$('title').textContent=mode.type==='party'?tr('Turno de {0}',mode.players[mode.turn].n):tr('¿Qué canción es?');
+  setModeButtons();if(over)$('copyBtn').textContent=tr(mode.type==='daily'?'Compartir resultado':'Copiar resultado');
   if(over&&mode.type==='solo')$('nextBtn').textContent=tr('Siguiente canción');
   if(chat.on){chatLayout();renderChat()}
   if(room&&room.view&&room.view.phase==='lobby'&&!$('modal').hidden)roomLobby();
@@ -4287,7 +4383,7 @@ applyStatic();
 renderFilters();renderStats();setModeButtons();renderSteps();
 const hm=location.hash.match(/^#duelo-([0-9A-Za-z-]+)$/);
 const hr=location.hash.match(/^#sala-([0-9A-Za-z]{5})$/);
-newRound();if(hm)duelSetup(hm[1].toUpperCase());else if(hr)roomSetup(hr[1].toUpperCase());
+if(/^#hoy$/i.test(location.hash))startDaily();else{newRound();if(hm)duelSetup(hm[1].toUpperCase());else if(hr)roomSetup(hr[1].toUpperCase());else if(!store.get('seen',0))modePicker();}
 }
 </script>
 </body>
