@@ -3443,7 +3443,7 @@ let LANG=(()=>{try{const v=JSON.parse(localStorage.getItem('songdle_uilang')||'n
   const n=(navigator.language||'es').toLowerCase();return n.startsWith('pt')?'pt':n.startsWith('es')?'es':'en'})();
 function tr(s,...a){const i=LANG==='en'?0:LANG==='pt'?1:-1;let r=(i>=0&&TX[s]&&TX[s][i])||s;return a.length?r.replace(/\{(\d)\}/g,(m,k)=>a[k]):r}
 /* link de Ko-fi: si queda vacío, el botón no se muestra */
-const KOFI_URL='';
+const KOFI_URL='https://ko-fi.com/oveltick';
 const list=s=>s?s.split(', ').filter(Boolean):[];
 const parse=(txt,lang)=>txt.trim().split('\n').map(l=>{const [y,a,t,f,r,g,h,src,tid]=l.split('|');const feat=list(f);
   if(a==='Bizarrap'&&t.includes(': Bzrp'))feat.push(t.split(':')[0]);
